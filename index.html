@@ -322,6 +322,7 @@ header.top :focus-visible,.tabs :focus-visible,#lock :focus-visible,.about :focu
 .ogrid.o3{grid-template-columns:repeat(3,1fr)}
 .ogrid.o2{grid-template-columns:repeat(2,1fr)}
 .ogrid>.btn{width:100%;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15;padding:10px 6px;white-space:normal;overflow-wrap:anywhere}
+.ogrid>.btn:only-child{grid-column:1/-1}
 .ogrid.o3>.btn{min-height:48px}
 .ogrid.o2>.btn{min-height:42px}
 .order .top .mono{white-space:nowrap}
@@ -400,7 +401,7 @@ header.top h1{font-size:21px}
      The screens are written in English in the code. With French on, a translator rewrites every piece of text the page shows,
      and the text that goes into receipts, PDFs and CSV files, using the word list and patterns below.
      The choice belongs to this phone and browser, so it is kept apart from your business data and backups. */
-  var APP_VERSION = "2.93", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
+  var APP_VERSION = "2.95", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
   try {
     var savedLang = localStorage.getItem(LANG_KEY);
     if (savedLang === "fr" || savedLang === "en") LANG = savedLang;
@@ -1356,7 +1357,7 @@ header.top h1{font-size:21px}
       (S.locs.length > 1 ? '<div class="chips"><button class="chip' + (locSel === "all" ? ' on' : '') + '" data-act="loc" data-l="all">All places</button>' + S.locs.map(function (l) { return '<button class="chip' + (locSel === l.id ? ' on' : '') + '" data-act="loc" data-l="' + l.id + '">' + esc(l.name) + '</button>'; }).join("") + '</div>' : '') +
       (function () { var cs = {}; S.products.forEach(function (p) { if (p.cat) cs[p.cat] = 1; }); var ks = Object.keys(cs).sort(); if (catSel && !cs[catSel]) catSel = ""; return ks.length ? '<div class="chips scroll"><button class="chip' + (catSel ? '' : ' on') + '" data-act="cat" data-c="">All categories</button>' + ks.map(function (c) { return '<button class="chip' + (catSel === c ? ' on' : '') + '" data-act="cat" data-c="' + esc(c) + '">' + esc(c) + '</button>'; }).join("") + '</div>' : ''; })() +
       '<div class="chips"><button class="chip' + (lowOnly || expOnly ? '' : ' on') + '" data-act="filter" data-f="all">All</button><button class="chip' + (lowOnly ? ' on' : '') + '" data-act="filter" data-f="low">Low stock</button><button class="chip' + (expOnly ? ' on' : '') + '" data-act="filter" data-f="exp">Expiring</button><button class="chip" data-act="stocktake">Count stock' + (countRows().length ? ' (' + countRows().length + ')' : '') + '</button></div>' +
-      '<div class="list" id="list">' + stockList() + '</div>' + '<div class="row" style="margin-top:14px"><button class="btn ghost sm" data-act="new-group">Item with variants</button><button class="btn ghost sm" data-act="depts">Department issues</button><button class="btn ghost sm" data-act="aisles">Aisle list</button><button class="btn ghost sm" data-act="assets">Assets</button>' + (OWN() ? '<button class="btn ghost sm" data-act="import">Import items from a spreadsheet</button><button class="btn ghost sm" data-act="kits">Kits</button>' : '') + '</div>';
+      '<div class="list" id="list">' + stockList() + '</div>' + '<div class="ogrid o2" style="margin-top:14px"><button class="btn ghost sm" data-act="new-group">Item with variants</button><button class="btn ghost sm" data-act="depts">Department issues</button><button class="btn ghost sm" data-act="aisles">Aisle list</button><button class="btn ghost sm" data-act="assets">Assets</button>' + (OWN() ? '<button class="btn ghost sm" data-act="import">Import items from a spreadsheet</button><button class="btn ghost sm" data-act="kits">Kits</button>' : '') + '</div>';
   }
 
   function orders() {
@@ -3580,7 +3581,7 @@ header.top h1{font-size:21px}
   function expensesBlock(R) {
     var since = R.days ? Date.now() - R.days * 864e5 : 0;
     var list = S.exps.filter(function (e) { return e.date >= since; }).sort(function (a, b) { return b.date - a.date; });
-    var h = '</section><section class="block"><div class="head"><h2>Expenses</h2><button class="btn ghost sm" data-act="exp-add">Add expense</button><button class="btn ghost sm" data-act="rec">Recurring</button><button class="btn ghost sm" data-act="staffpay">Staff pay</button></div>' + (DL ? '<div class="row" style="margin:0 0 6px"><button class="btn ghost sm" data-act="export" data-x="expenses">Export Excel (CSV)</button>' + (hasPDF() ? '<button class="btn ghost sm" data-act="export-pdf" data-x="expenses">Export PDF</button>' : '') + '</div><div class="sub" style="margin-bottom:10px">Uses the period chosen under Export, at the bottom of this page.</div>' : '');
+    var h = '</section><section class="block"><div class="head"><h2>Expenses</h2></div><div class="ogrid o3" style="margin-bottom:10px"><button class="btn ghost sm" data-act="exp-add">Add expense</button><button class="btn ghost sm" data-act="rec">Recurring</button><button class="btn ghost sm" data-act="staffpay">Staff pay</button></div>' + (DL ? '<div class="ogrid o2" style="margin:0 0 8px"><button class="btn ghost sm" data-act="export" data-x="expenses">Export Excel (CSV)</button>' + (hasPDF() ? '<button class="btn ghost sm" data-act="export-pdf" data-x="expenses">Export PDF</button>' : '') + '</div><div class="sub" style="margin-bottom:10px">Uses the period chosen under Export, at the bottom of this page.</div>' : '');
     if (!list.length) return h + '<div class="list"><div class="empty">No expenses in this period.</div></div>';
     var cats = Object.keys(R.ecat).sort(function (a, b) { return R.ecat[b] - R.ecat[a]; });
     h += '<div class="list">' + cats.map(function (c) { return '<div class="item"><div class="main"><div class="name">' + esc(T(c)) + '</div></div><b class="mono">' + esc(money(R.ecat[c])) + '</b></div>'; }).join("") + '</div>';
@@ -3622,7 +3623,7 @@ header.top h1{font-size:21px}
   function incomeBlock(R) {
     var since = R.days ? Date.now() - R.days * 864e5 : 0;
     var list = S.inc.filter(function (e) { return e.date >= since; }).sort(function (a, b) { return b.date - a.date; });
-    var h = '</section><section class="block"><div class="head"><h2>Other income</h2><button class="btn ghost sm" data-act="inc-add">Add other income</button></div>' + (DL ? '<div class="row" style="margin:0 0 6px"><button class="btn ghost sm" data-act="export" data-x="income">Export Excel (CSV)</button>' + (hasPDF() ? '<button class="btn ghost sm" data-act="export-pdf" data-x="income">Export PDF</button>' : '') + '</div><div class="sub" style="margin-bottom:10px">Uses the period chosen under Export, at the bottom of this page.</div>' : '');
+    var h = '</section><section class="block"><div class="head"><h2>Other income</h2></div><div class="ogrid o2" style="margin-bottom:10px"><button class="btn ghost sm" data-act="inc-add">Add other income</button></div>' + (DL ? '<div class="ogrid o2" style="margin:0 0 8px"><button class="btn ghost sm" data-act="export" data-x="income">Export Excel (CSV)</button>' + (hasPDF() ? '<button class="btn ghost sm" data-act="export-pdf" data-x="income">Export PDF</button>' : '') + '</div><div class="sub" style="margin-bottom:10px">Uses the period chosen under Export, at the bottom of this page.</div>' : '');
     if (!list.length) return h + '<div class="list"><div class="empty">No other income in this period.</div></div>';
     var cats = Object.keys(R.icat).sort(function (a, b) { return R.icat[b] - R.icat[a]; });
     h += '<div class="list">' + cats.map(function (c) { return '<div class="item"><div class="main"><div class="name">' + esc(T(c)) + '</div></div><b class="mono">' + esc(money(R.icat[c])) + '</b></div>'; }).join("") + '</div>';
