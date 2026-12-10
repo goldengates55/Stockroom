@@ -316,6 +316,17 @@ header.top :focus-visible,.tabs :focus-visible,#lock :focus-visible,.about :focu
   #view[data-tab="reports"]>:nth-child(1),#view[data-tab="reports"]>:nth-child(2),#view[data-tab="reports"]>:nth-child(n+9){grid-column:1/-1}
   #view[data-tab="reports"]>.stats{margin-bottom:22px}
 }
+
+/* Orders: tidy button grids and amount line */
+.ogrid{display:grid;gap:8px}
+.ogrid.o3{grid-template-columns:repeat(3,1fr)}
+.ogrid.o2{grid-template-columns:repeat(2,1fr)}
+.ogrid>.btn{width:100%;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15;padding:10px 6px;white-space:normal;overflow-wrap:anywhere}
+.ogrid.o3>.btn{min-height:48px}
+.ogrid.o2>.btn{min-height:42px}
+.order .top .mono{white-space:nowrap}
+.order .top .label{text-align:right}
+@media (min-width:700px){.ogrid.o2{grid-template-columns:repeat(4,1fr)}}
 </style>
 <style>
 #splash{position:fixed;inset:0;z-index:9999;background:#050b24;color:#e8f0ff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;pointer-events:none;animation:splashOut .45s ease 1.5s forwards}
@@ -367,7 +378,7 @@ header.top :focus-visible,.tabs :focus-visible,#lock :focus-visible,.about :focu
      The screens are written in English in the code. With French on, a translator rewrites every piece of text the page shows,
      and the text that goes into receipts, PDFs and CSV files, using the word list and patterns below.
      The choice belongs to this phone and browser, so it is kept apart from your business data and backups. */
-  var APP_VERSION = "2.89", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
+  var APP_VERSION = "2.90", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
   try {
     var savedLang = localStorage.getItem(LANG_KEY);
     if (savedLang === "fr" || savedLang === "en") LANG = savedLang;
@@ -1326,7 +1337,7 @@ header.top :focus-visible,.tabs :focus-visible,#lock :focus-visible,.about :focu
   function orders() {
     var rows = S.orders.filter(function (o) { return o.kind === ordKind; }).sort(function (a, b) { return b.id - a.id; });
     var h = '<div class="chips"><button class="chip' + (ordKind === "sale" ? " on" : "") + '" data-act="seg" data-kind="sale">Sales</button><button class="chip' + (ordKind === "purchase" ? " on" : "") + '" data-act="seg" data-kind="purchase">Purchases</button></div>';
-    h += '<div class="row" style="margin-bottom:14px"><button class="btn" data-act="new-order" data-kind="' + ordKind + '">New ' + ordKind + '</button><button class="btn ghost" data-act="contacts">Contacts</button>' + (ordKind === "sale" ? '<button class="btn ghost" data-act="invoices">Invoices</button>' : '') + '</div>' + (ordKind === "sale" ? '<div style="display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 14px"><button class="btn sm" data-act="pos">POS</button><button class="btn ghost sm" data-act="jobs">Jobs</button><button class="btn ghost sm" data-act="corp">Company accounts</button><button class="btn ghost sm" data-act="qsale">Quick sale</button><button class="btn ghost sm" data-act="deliv">Deliveries</button><button class="btn ghost sm" data-act="qfu">Quotes to follow up</button><button class="btn ghost sm" data-act="hand">Handover note</button><button class="btn ghost sm" data-act="att">Clock in/out</button></div>' : '') + '<div class="list">';
+    h += '<div class="ogrid o3" style="margin-bottom:12px"><button class="btn" data-act="new-order" data-kind="' + ordKind + '">New ' + ordKind + '</button><button class="btn ghost" data-act="contacts">Contacts</button>' + (ordKind === "sale" ? '<button class="btn ghost" data-act="invoices">Invoices</button>' : '') + '</div>' + (ordKind === "sale" ? '<div class="ogrid o2" style="margin:0 0 16px"><button class="btn sm" data-act="pos">POS</button><button class="btn ghost sm" data-act="jobs">Jobs</button><button class="btn ghost sm" data-act="corp">Company accounts</button><button class="btn ghost sm" data-act="qsale">Quick sale</button><button class="btn ghost sm" data-act="deliv">Deliveries</button><button class="btn ghost sm" data-act="qfu">Quotes to follow up</button><button class="btn ghost sm" data-act="hand">Handover note</button><button class="btn ghost sm" data-act="att">Clock in/out</button></div>' : '') + '<div class="list">';
     if (!rows.length) h += '<div class="empty">No ' + ordKind + 's yet.</div>';
     rows.forEach(function (o) {
       h += '<div class="order"><div class="top"><b>#' + orderNo(o) + (o.party ? ' · ' + esc(o.party) : '') + '</b><span class="tag ' + o.status + '">' + o.status + '</span></div>' +
