@@ -327,6 +327,16 @@ header.top :focus-visible,.tabs :focus-visible,#lock :focus-visible,.about :focu
 .order .top .mono{white-space:nowrap}
 .order .top .label{text-align:right}
 @media (min-width:700px){.ogrid.o2{grid-template-columns:repeat(4,1fr)}}
+
+/* header: show the full business name (wrap to two lines instead of cutting) */
+header.top h1{overflow:visible;white-space:normal;line-height:1.05}
+.cobtn{text-align:left}
+.cobtn span{overflow:hidden;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+header.top .iconbtn{width:40px;height:40px}
+header.top{gap:8px}
+header.top h1{font-size:21px}
+@media (max-width:340px){header.top h1{font-size:16px}.cobtn span{-webkit-line-clamp:3}}
+@media (max-width:420px){header.top h1{font-size:18px;letter-spacing:.01em}.brandtag{letter-spacing:.08em;font-size:10px}}
 </style>
 <style>
 #splash{position:fixed;inset:0;z-index:9999;background:#050b24;color:#e8f0ff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;pointer-events:none;animation:splashOut .45s ease 1.5s forwards}
@@ -378,7 +388,7 @@ header.top :focus-visible,.tabs :focus-visible,#lock :focus-visible,.about :focu
      The screens are written in English in the code. With French on, a translator rewrites every piece of text the page shows,
      and the text that goes into receipts, PDFs and CSV files, using the word list and patterns below.
      The choice belongs to this phone and browser, so it is kept apart from your business data and backups. */
-  var APP_VERSION = "2.90", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
+  var APP_VERSION = "2.91", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
   try {
     var savedLang = localStorage.getItem(LANG_KEY);
     if (savedLang === "fr" || savedLang === "en") LANG = savedLang;
