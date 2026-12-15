@@ -1,6 +1,6 @@
 /* Stockroom service worker: keeps the app files on the phone so it opens with no internet.
    Change VERSION whenever you upload a new index.html so phones pick up the update. */
-var VERSION = "goldengates-99";
+var VERSION = "goldengates-110";
 var FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); })); });
 var FONTS = "gg-fonts";
@@ -16,6 +16,9 @@ self.addEventListener("activate", function (e) {
 });
 self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
+  var u = new URL(e.request.url);
+  /* the cancellation list and any other website (the payment service) are never served from the saved copy */
+  if ((u.origin !== self.location.origin && !isFont(e.request.url))) return;
   if (isFont(e.request.url)) {
     e.respondWith(caches.open(FONTS).then(function (c) { return c.match(e.request).then(function (hit) {
       var net = fetch(e.request).then(function (r) { if (r && (r.ok || r.type === "opaque")) c.put(e.request, r.clone()); return r; }).catch(function () { return hit; });
