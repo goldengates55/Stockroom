@@ -413,7 +413,7 @@ header.top h1{font-size:21px}
      The screens are written in English in the code. With French on, a translator rewrites every piece of text the page shows,
      and the text that goes into receipts, PDFs and CSV files, using the word list and patterns below.
      The choice belongs to this phone and browser, so it is kept apart from your business data and backups. */
-  var APP_VERSION = "3.22", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
+  var APP_VERSION = "3.23", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
   try {
     var savedLang = localStorage.getItem(LANG_KEY);
     if (savedLang === "fr" || savedLang === "en") LANG = savedLang;
@@ -885,6 +885,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
   Object.assign(FR, {"Pay with": "Payer avec", "MTN / Orange Money": "MTN / Orange Money", "You will go to PayPal's secure page to pay with your PayPal account or card. You come back here afterwards.": "Vous irez sur la page sécurisée de PayPal pour payer avec votre compte PayPal ou votre carte. Vous revenez ici ensuite."});
   Object.assign(FR, {"Buy or renew online": "Acheter ou renouveler en ligne", "Name (optional)": "Nom (facultatif)", "WhatsApp number (optional)": "Numéro WhatsApp (facultatif)", "You will go to a secure payment page where you choose MTN or Orange Money and confirm with your PIN. Never share your PIN with anyone. You come back here afterwards.": "Vous irez sur une page de paiement sécurisée où vous choisissez MTN ou Orange Money et confirmez avec votre code PIN. Ne partagez jamais votre PIN. Vous revenez ici ensuite.", "Pay online": "Payer en ligne", "Opening the secure payment page…": "Ouverture de la page de paiement sécurisée…", "Enter your WhatsApp number with 9 digits, or leave it empty.": "Entrez votre numéro WhatsApp à 9 chiffres, ou laissez vide."});
   Object.assign(FR, {"Pay, then get your code": "Payez, puis recevez votre code", "Your phone code": "Le code de votre téléphone", "Activate now": "Activer maintenant", "Check for my code": "Vérifier mon code", "Your activation code is ready.": "Votre code d'activation est prêt.", "No code yet. After you pay, your seller sends it here.": "Pas encore de code. Après votre paiement, votre vendeur l'envoie ici.", "Looking for your code…": "Recherche de votre code…", "Your last code was already activated.": "Votre dernier code est déjà activé."});
+  Object.assign(FR, {"Licence updated": "Licence mise à jour", "This is a lifetime licence. Ask your seller for a code that sets the time.": "C'est une licence à vie. Demandez à votre vendeur un code qui fixe la durée."});
   Object.assign(FR, {"Select the code above and copy it": "Sélectionnez le code ci-dessus et copiez-le"});
   Object.assign(FR, {"QR code on invoices": "Code QR sur les factures", "Total in words on invoices": "Total en lettres sur les factures", "Show": "Afficher", "Scan to read the invoice summary": "Scannez pour lire le résumé de la facture"});
   function trPart(c) { var r = FR[c]; return r !== undefined ? r : trRule(c); }
@@ -10919,8 +10920,9 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
       if (!(window.crypto && crypto.subtle && window.atob)) { resolve({err: "This phone cannot check codes."}); return; }
       try { a = b64u(clean); } catch (e) { a = null; }
       /* 74 bytes = a code in days (or lifetime); 75 bytes = a code in minutes or hours. Older versions of the app only know the 74-byte kind, so they refuse the 75-byte kind instead of misreading it. */
-      if (!a || (a.length !== 74 && a.length !== 75)) { resolve({err: "That code is not valid."}); return; }
-      var hdr = a.length === 75 ? 11 : 10, data = a.slice(0, hdr), sig = a.slice(hdr), dev = "", i;
+      if (!a || (a.length !== 74 && a.length !== 75 && a.length !== 76)) { resolve({err: "That code is not valid."}); return; }
+      /* 76 bytes = a change to a running account: take time off, set the time left, or end it now (needs this version or newer) */
+      var hdr = a.length === 76 ? 12 : a.length === 75 ? 11 : 10, data = a.slice(0, hdr), sig = a.slice(hdr), dev = "", i;
       for (i = 0; i < 6; i++) dev += String.fromCharCode(data[i]);
       crypto.subtle.importKey("jwk", LIC_PUB, {name: "ECDSA", namedCurve: "P-256"}, false, ["verify"]).then(function (k) {
         return crypto.subtle.verify({name: "ECDSA", hash: "SHA-256"}, k, sig, data);
@@ -10930,6 +10932,13 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
         var key = clean.slice(14, 38);
         if (LIC.used.indexOf(key) > -1) { resolve({err: "This code was already used."}); return; }
         var n = data[8] * 256 + data[9];
+        if (hdr === 12) {   /* unit 1 min, 2 hours, 3 days; op 1 take off, 2 set time left, 3 end now */
+          var un = data[10], op = data[11], um = un === 1 ? 60000 : un === 2 ? 3600000 : un === 3 ? DAYMS : 0;
+          if (op === 3) { resolve({adj: 3, key: key}); return; }
+          if (!um || !(n >= 1 && n <= 16383) || (op !== 1 && op !== 2)) { resolve({err: "That code is not valid."}); return; }
+          if (op === 1 && LIC.exp === -1) { resolve({err: "This is a lifetime licence. Ask your seller for a code that sets the time."}); return; }
+          resolve({adj: op, ms: n * um, key: key}); return;
+        }
         if (hdr === 11) {   /* minutes (unit 1) or hours (unit 2), 1 to 16383 */
           if (!(n >= 1 && n <= 16383) || (data[10] !== 1 && data[10] !== 2)) { resolve({err: "That code is not valid."}); return; }
           resolve({ms: n * (data[10] === 1 ? 60000 : 3600000), key: key}); return;
@@ -10966,7 +10975,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
         } else if (manual) say("No code yet. After you pay, your seller sends it here.");
       }).catch(function () { if (manual) say("No internet. Try again when you are online.", true); });
     }
-    act.onclick = function () { licCheck(code).then(function (r) { if (r.err) { say(r.err, true); return; } licApply(r); done(); toast("Licence activated"); }); };
+    act.onclick = function () { licCheck(code).then(function (r) { if (r.err) { say(r.err, true); return; } licApply(r); done(); toast(r.adj ? "Licence updated" : "Licence activated"); }); };
     chk.onclick = function () { stop = false; say("Looking for your code…"); look(true); };
     (function tick() { if (stop || n++ > 150 || !document.body.contains(card)) return; look(false); setTimeout(tick, 10000); })();
   }
@@ -11017,7 +11026,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
             busy = false; go.disabled = false;
             if (r.err) { say(r.err === "This code was already used." ? "This payment was already activated." : "Payment received, but the code was not accepted. Send this payment reference to your seller: " + ref.slice(0, 8), true); return; }
             try { localStorage.removeItem(PAYK); } catch (e) {}
-            licApply(r); done(); toast("Licence activated");
+            licApply(r); done(); toast(r.adj ? "Licence updated" : "Licence activated");
           });
         } else if (j.status === "failed") { busy = false; go.disabled = false; try { localStorage.removeItem(PAYK); } catch (e) {} chk.hidden = true; say("The payment was not completed. You have not been charged.", true); }
         else if (j.status === "unknown") { busy = false; go.disabled = false; say("Payment not found. Please try again.", true); }
@@ -11043,6 +11052,21 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
     chk.onclick = function () { var d = saved(); if (!d || busy) return; busy = true; go.disabled = true; say("Checking your payment…"); poll(d.ref, 30); };
   }
   /* coming back from the payment page: if a payment was started in the last day, check it quietly and activate */
+  /* a running account: time your seller adds or takes off arrives by itself (no tap needed), when the phone is online */
+  var pickAt = 0;
+  function sellerPickup() {
+    if (!payOn() || !LIC_ON) return;
+    var go = function () {
+      if (Date.now() - pickAt < 120000) return; pickAt = Date.now();
+      fetch(LIC_PAY.replace(/\/+$/, "") + "/ready?dev=" + encodeURIComponent(DEV)).then(function (r) { return r.json(); }).then(function (j) {
+        if (!j || !j.ready || !j.code) return;
+        licCheck(j.code).then(function (r) { if (r.err) return; licApply(r); render(); expiredGate(); toast(r.adj ? "Licence updated" : "Licence activated"); });
+      }).catch(function () {});
+    };
+    go();
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) go(); });
+    setInterval(go, 600000);
+  }
   function payResume() {
     if (!payOn()) return;
     var d = null; try { d = JSON.parse(localStorage.getItem(PAYK)); } catch (e) {}
@@ -11052,7 +11076,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
       if (n++ > 6) return;
       fetch(LIC_PAY.replace(/\/+$/, "") + "/status?ref=" + encodeURIComponent(d.ref)).then(function (r) { return r.json(); }).then(function (j) {
         if (j && j.status === "paid" && j.code) {
-          licCheck(j.code).then(function (r) { try { localStorage.removeItem(PAYK); } catch (e) {} if (r.err) return; licApply(r); render(); expiredGate(); toast("Licence activated"); });
+          licCheck(j.code).then(function (r) { try { localStorage.removeItem(PAYK); } catch (e) {} if (r.err) return; licApply(r); render(); expiredGate(); toast(r.adj ? "Licence updated" : "Licence activated"); });
         } else if (j && j.status === "failed") { try { localStorage.removeItem(PAYK); } catch (e) {} }
         else setTimeout(look, 8000);
       }).catch(function () {});
@@ -11060,6 +11084,14 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
   }
   function licApply(r) {
     var now = licNow();
+    if (r.adj) {
+      var tEnd = LIC.t0 + TRIAL_DAYS * DAYMS, base = LIC.exp > now ? LIC.exp : (tEnd > now ? tEnd : now);
+      if (r.adj === 1) LIC.exp = base - r.ms;
+      else if (r.adj === 2) LIC.exp = now + r.ms;
+      else LIC.exp = now - 1;
+      LIC.t0 = Math.min(LIC.t0, now - TRIAL_DAYS * DAYMS - 1);   /* the free trial is used up, it cannot come back after a change */
+      LIC.used.push(r.key); licSave(); return;
+    }
     if (r.life) LIC.exp = -1;
     else if (LIC.exp !== -1) LIC.exp = Math.max(now, LIC.exp > 0 ? LIC.exp : 0, LIC.t0 + TRIAL_DAYS * DAYMS) + r.ms;   /* time is added to the end of whatever is running (trial or licence), nothing is lost */
     LIC.used.push(r.key); licSave();
@@ -11106,7 +11138,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
           var er = $("#lic-err", root); er.textContent = "";
           licCheck($("#lic-in", root).value).then(function (r) {
             if (r.err) { er.textContent = T(r.err); return; }
-            licApply(r); closeSheet(); render(); toast("Licence activated");
+            licApply(r); closeSheet(); render(); toast(r.adj ? "Licence updated" : "Licence activated");
           });
         };
       });
@@ -11147,7 +11179,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
       var er = $("#ex-err", el); er.textContent = "";
       licCheck($("#ex-in", el).value).then(function (r) {
         if (r.err) { er.textContent = T(r.err); return; }
-        licApply(r); expiredGate(); render(); toast("Licence activated");
+        licApply(r); expiredGate(); render(); toast(r.adj ? "Licence updated" : "Licence activated");
       });
     };
   }
@@ -11513,6 +11545,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
   try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock("portrait").catch(function () {}); } catch (e) {}   /* keeps the screen upright where the phone allows it */
   startTr();
   expiredGate(); try { payResume(); } catch (e) {}
+  try { sellerPickup(); } catch (e) {}
   if (pinCfg()) { LOCKED = true; ROLE = "staff"; showLock(); }   /* locked until a PIN is entered; nothing sensitive is shown meanwhile */
   try { logSnap(); } catch (e) {}
   fsApply();
