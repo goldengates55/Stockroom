@@ -413,7 +413,7 @@ header.top h1{font-size:21px}
      The screens are written in English in the code. With French on, a translator rewrites every piece of text the page shows,
      and the text that goes into receipts, PDFs and CSV files, using the word list and patterns below.
      The choice belongs to this phone and browser, so it is kept apart from your business data and backups. */
-  var APP_VERSION = "3.21", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
+  var APP_VERSION = "3.22", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
   try {
     var savedLang = localStorage.getItem(LANG_KEY);
     if (savedLang === "fr" || savedLang === "en") LANG = savedLang;
@@ -881,6 +881,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
   Object.assign(FR, {"Please pay {a} by PayPal here: {n}. Reference: {r}. Thank you!": "Veuillez payer {a} par PayPal ici : {n}. Référence : {r}. Merci !", "PayPal currency": "Devise PayPal", "Rate": "Taux", "Your PayPal.me name": "Votre nom PayPal.me", "PayPal uses its own exchange rate and fees.": "PayPal applique son propre taux de change et ses frais.", "Enter the rate: how much of your currency makes 1 unit of the PayPal currency.": "Entrez le taux : combien de votre devise font 1 unité de la devise PayPal.", "Enter your PayPal.me name first.": "Entrez d'abord votre nom PayPal.me."});
   Object.assign(FR, {"Money accounts": "Comptes d'argent", "Money accounts is a record of where your own money is: the cash drawer, the safe, the bank, your mobile money and PayPal. Enter how much is in each one now. From then on, sales, expenses and top-ups are added to the right account, and you can record transfers and check the balances against the real ones. The app does not hold any money.": "Comptes d'argent est un registre de l'endroit où se trouve votre propre argent : le tiroir-caisse, le coffre, la banque, votre mobile money et PayPal. Entrez ce qu'il y a dans chacun maintenant. Ensuite, les ventes, dépenses et recharges sont ajoutées au bon compte, et vous pouvez noter des transferts et comparer les soldes aux soldes réels. L'application ne détient aucun argent.", "Count from": "Compter à partir de", "days ago": "jours", "Cash drawer": "Tiroir-caisse", "Safe": "Coffre", "Bank": "Banque", "PayPal and online": "PayPal et en ligne", "Enter valid amounts.": "Entrez des montants valides.", "Save the opening balances": "Enregistrer les soldes d'ouverture", "Start": "Commencer", "Opening balances": "Soldes d'ouverture", "All your money": "Tout votre argent", "Owed to customers (wallets)": "Dû aux clients (portefeuilles)", "Money that is yours": "L'argent qui est à vous", "You owe customers more than the money recorded here. Check your accounts.": "Vous devez aux clients plus que l'argent enregistré ici. Vérifiez vos comptes.", "Move money": "Déplacer de l'argent", "Counting from": "Compté depuis", "Tap an account to see its movements and check it against the real balance.": "Touchez un compte pour voir ses mouvements et le comparer au solde réel.", "Record money moved from one of your accounts to another, for example cash to the bank, or a MoMo withdrawal. The fee, if any, is taken from the account you move it from.": "Notez l'argent déplacé d'un de vos comptes à un autre, par exemple des espèces vers la banque, ou un retrait MoMo. Les frais éventuels sont pris sur le compte d'où vient l'argent.", "Fee (optional)": "Frais (facultatif)", "Choose two different accounts.": "Choisissez deux comptes différents.", "Saved. That account is now below 0: check your records.": "Enregistré. Ce compte est maintenant sous 0 : vérifiez vos enregistrements.", "Recorded balance": "Solde enregistré", "Check against the real balance": "Comparer au solde réel", "Real balance now": "Solde réel maintenant", "Record the difference": "Enregistrer la différence", "No movements yet.": "Aucun mouvement pour l'instant.", "The records match.": "Les enregistrements correspondent.", "Enter the real balance.": "Entrez le solde réel.", "Checked against real balance": "Comparé au solde réel", "Transfer to": "Transfert vers", "Transfer from": "Transfert depuis", "Sale": "Vente", "Purchase": "Achat", "Expense": "Dépense", "Other income": "Autres revenus"});
   Object.assign(FR, {"Request payment (MTN, Orange, PayPal, bank)": "Demander un paiement (MTN, Orange, PayPal, banque)", "Payment details (MTN, Orange, PayPal, bank)": "Coordonnées de paiement (MTN, Orange, PayPal, banque)", "Payment requests (MTN, Orange, PayPal)": "Demandes de paiement (MTN, Orange, PayPal)"});
+  Object.assign(FR, {"Online payment is not open yet. Choose a plan and message your seller on WhatsApp.": "Le paiement en ligne n'est pas encore ouvert. Choisissez une offre et écrivez à votre vendeur sur WhatsApp.", "Order on WhatsApp": "Commander sur WhatsApp"});
   Object.assign(FR, {"Pay with": "Payer avec", "MTN / Orange Money": "MTN / Orange Money", "You will go to PayPal's secure page to pay with your PayPal account or card. You come back here afterwards.": "Vous irez sur la page sécurisée de PayPal pour payer avec votre compte PayPal ou votre carte. Vous revenez ici ensuite."});
   Object.assign(FR, {"Buy or renew online": "Acheter ou renouveler en ligne", "Name (optional)": "Nom (facultatif)", "WhatsApp number (optional)": "Numéro WhatsApp (facultatif)", "You will go to a secure payment page where you choose MTN or Orange Money and confirm with your PIN. Never share your PIN with anyone. You come back here afterwards.": "Vous irez sur une page de paiement sécurisée où vous choisissez MTN ou Orange Money et confirmez avec votre code PIN. Ne partagez jamais votre PIN. Vous revenez ici ensuite.", "Pay online": "Payer en ligne", "Opening the secure payment page…": "Ouverture de la page de paiement sécurisée…", "Enter your WhatsApp number with 9 digits, or leave it empty.": "Entrez votre numéro WhatsApp à 9 chiffres, ou laissez vide."});
   Object.assign(FR, {"Pay, then get your code": "Payez, puis recevez votre code", "Your phone code": "Le code de votre téléphone", "Activate now": "Activer maintenant", "Check for my code": "Vérifier mon code", "Your activation code is ready.": "Votre code d'activation est prêt.", "No code yet. After you pay, your seller sends it here.": "Pas encore de code. Après votre paiement, votre vendeur l'envoie ici.", "Looking for your code…": "Recherche de votre code…", "Your last code was already activated.": "Votre dernier code est déjà activé."});
@@ -10986,7 +10987,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
     var say = function (t, bad) { st.textContent = T(t); st.style.color = bad ? "var(--alert)" : ""; };
     var saved = function () { try { var d = JSON.parse(localStorage.getItem(PAYK)); return d && d.ref && Date.now() - d.t < 864e5 ? d : null; } catch (e) { return null; } };
     var api = function (path, body) { return fetch(LIC_PAY.replace(/\/+$/, "") + path, body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : {}).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.http = r.status; return j; }); }); };
-    var PL = [], MM = {momo: true, paypal: false}, meth = "momo";
+    var PL = [], MM = {momo: true, paypal: false}, meth = "momo", offline = false;
     var methEl = $("#" + p + "-meth", root), hint = $("#" + p + "-hint", root);
     function fillPlans() {
       var pp = meth === "paypal", keep = sel.value;
@@ -10997,9 +10998,14 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
     api("/plans").then(function (j) {
       if (!j || !Array.isArray(j.plans) || !j.plans.length) return;
       PL = j.plans.slice(0, 8); var m = j.methods || {momo: true}; MM = {momo: m.momo !== false, paypal: m.paypal === true && PL.some(function (x) { return +x.usd > 0; })};
-      if (!MM.momo && !MM.paypal) return;
-      meth = MM.momo ? "momo" : "paypal"; fillPlans();
-      if (MM.momo && MM.paypal) { methEl.hidden = false; Array.prototype.forEach.call(root.querySelectorAll('input[name="' + p + '-m"]'), function (r) { r.onchange = function () { if (r.checked) { meth = r.value; fillPlans(); } }; }); }
+      if (!MM.momo && !MM.paypal) {   /* online payment is not open: still show the time options and let the customer order on WhatsApp */
+        offline = true; meth = "momo"; fillPlans();
+        hint.textContent = (typeof j.info === "string" && j.info) ? j.info.slice(0, 300) : T("Online payment is not open yet. Choose a plan and message your seller on WhatsApp.");
+        Array.prototype.forEach.call(root.querySelectorAll("#" + p + "-nm, #" + p + "-ph"), function (i) { if (i.parentNode) i.parentNode.hidden = true; });
+        go.textContent = T("Order on WhatsApp");
+      } else { meth = MM.momo ? "momo" : "paypal"; fillPlans(); }
+      if (offline) {}
+      else if (MM.momo && MM.paypal) { methEl.hidden = false; Array.prototype.forEach.call(root.querySelectorAll('input[name="' + p + '-m"]'), function (r) { r.onchange = function () { if (r.checked) { meth = r.value; fillPlans(); } }; }); }
       else if (MM.paypal) { var pr = root.querySelector('input[name="' + p + '-m"][value="paypal"]'); if (pr) pr.checked = true; }
       box.hidden = false; if (saved()) { chk.hidden = false; if (!busy) { busy = true; go.disabled = true; say("Checking your payment…"); poll(saved().ref, 34); } }
     }).catch(function () {});
@@ -11020,6 +11026,11 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
     }
     go.onclick = function () {
       if (busy) return;
+      if (offline) {
+        var pl = PL.filter(function (x) { return String(x.id) === sel.value; })[0] || {};
+        openWA(waLink("+" + LIC_CONTACT.replace(/\D/g, ""), "Hello, I would like the " + (pl.label || "") + " plan (" + (pl.price || "") + " " + (pl.currency || "XAF") + ") of Golden Gates Stock Inventory. My phone code is " + devCode() + "."));
+        return;
+      }
       var ph = $("#" + p + "-ph", root).value.replace(/\D/g, ""); if (ph && ph.length === 9) ph = "237" + ph;
       if (ph && !/^237\d{9}$/.test(ph)) { say("Enter your WhatsApp number with 9 digits, or leave it empty.", true); return; }
       busy = true; go.disabled = true; say("Opening the secure payment page…");
@@ -11078,12 +11089,11 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
   function licSheet() {
     var msg = function () { var r = refOK($("#lic-ref") ? $("#lic-ref").value : refGet()); return "Hello, I would like a Golden Gates Stock Inventory activation code. My phone code is " + devCode() + "." + (r ? " I was referred by " + r + "." : ""); };
     openSheet("Licence",
-      '<p style="margin:0 0 4px;font-weight:600">' + esc(licText()) + '</p>' +
+      '<p style="margin:0 0 4px;font-weight:600">' + esc(licText()) + '</p>' + payHTML("lp") +
       '<p style="margin:0 0 14px;color:var(--mute);font-size:14px">Send this phone code to your seller. You get an activation code back. Paste it below.</p>' +
       '<div class="label">Phone code</div><div style="font-family:var(--mono);font-size:28px;letter-spacing:2px;margin:2px 0 10px" id="lic-dev">' + esc(devCode()) + '</div>' +
       '<div class="row" style="margin-bottom:14px"><button type="button" class="btn ghost" id="lic-copy">Copy code</button></div>' +
       '<div class="label">WhatsApp and calls</div><div class="mono" style="font-size:18px;margin:4px 0 8px">' + esc(CONTACT_TXT) + '</div><div class="row" style="margin-bottom:14px"><button type="button" class="btn ghost" id="lic-wa">Message on WhatsApp</button><a class="btn ghost" href="tel:+' + LIC_CONTACT + '">Call</a></div>' +
-      payHTML("lp") +
       '<label>Referral code (optional, from the friend who shared the app)<input id="lic-ref" maxlength="7" autocomplete="off" autocapitalize="characters" placeholder="K7Q-293" value="' + esc(refGet()) + '"></label>' +
       '<label>Activation code<textarea id="lic-in" rows="3" placeholder="Paste the activation code here" autocomplete="off" spellcheck="false"></textarea></label><div class="err" id="lic-err"></div>' +
       '<button type="button" class="btn block" id="lic-go">Activate</button>' +
