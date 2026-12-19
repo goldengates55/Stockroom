@@ -413,7 +413,7 @@ header.top h1{font-size:21px}
      The screens are written in English in the code. With French on, a translator rewrites every piece of text the page shows,
      and the text that goes into receipts, PDFs and CSV files, using the word list and patterns below.
      The choice belongs to this phone and browser, so it is kept apart from your business data and backups. */
-  var APP_VERSION = "3.18", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
+  var APP_VERSION = "3.19", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
   try {
     var savedLang = localStorage.getItem(LANG_KEY);
     if (savedLang === "fr" || savedLang === "en") LANG = savedLang;
@@ -881,6 +881,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
   Object.assign(FR, {"Please pay {a} by PayPal here: {n}. Reference: {r}. Thank you!": "Veuillez payer {a} par PayPal ici : {n}. Référence : {r}. Merci !", "PayPal currency": "Devise PayPal", "Rate": "Taux", "Your PayPal.me name": "Votre nom PayPal.me", "PayPal uses its own exchange rate and fees.": "PayPal applique son propre taux de change et ses frais.", "Enter the rate: how much of your currency makes 1 unit of the PayPal currency.": "Entrez le taux : combien de votre devise font 1 unité de la devise PayPal.", "Enter your PayPal.me name first.": "Entrez d'abord votre nom PayPal.me."});
   Object.assign(FR, {"Money accounts": "Comptes d'argent", "Money accounts is a record of where your own money is: the cash drawer, the safe, the bank, your mobile money and PayPal. Enter how much is in each one now. From then on, sales, expenses and top-ups are added to the right account, and you can record transfers and check the balances against the real ones. The app does not hold any money.": "Comptes d'argent est un registre de l'endroit où se trouve votre propre argent : le tiroir-caisse, le coffre, la banque, votre mobile money et PayPal. Entrez ce qu'il y a dans chacun maintenant. Ensuite, les ventes, dépenses et recharges sont ajoutées au bon compte, et vous pouvez noter des transferts et comparer les soldes aux soldes réels. L'application ne détient aucun argent.", "Count from": "Compter à partir de", "days ago": "jours", "Cash drawer": "Tiroir-caisse", "Safe": "Coffre", "Bank": "Banque", "PayPal and online": "PayPal et en ligne", "Enter valid amounts.": "Entrez des montants valides.", "Save the opening balances": "Enregistrer les soldes d'ouverture", "Start": "Commencer", "Opening balances": "Soldes d'ouverture", "All your money": "Tout votre argent", "Owed to customers (wallets)": "Dû aux clients (portefeuilles)", "Money that is yours": "L'argent qui est à vous", "You owe customers more than the money recorded here. Check your accounts.": "Vous devez aux clients plus que l'argent enregistré ici. Vérifiez vos comptes.", "Move money": "Déplacer de l'argent", "Counting from": "Compté depuis", "Tap an account to see its movements and check it against the real balance.": "Touchez un compte pour voir ses mouvements et le comparer au solde réel.", "Record money moved from one of your accounts to another, for example cash to the bank, or a MoMo withdrawal. The fee, if any, is taken from the account you move it from.": "Notez l'argent déplacé d'un de vos comptes à un autre, par exemple des espèces vers la banque, ou un retrait MoMo. Les frais éventuels sont pris sur le compte d'où vient l'argent.", "Fee (optional)": "Frais (facultatif)", "Choose two different accounts.": "Choisissez deux comptes différents.", "Saved. That account is now below 0: check your records.": "Enregistré. Ce compte est maintenant sous 0 : vérifiez vos enregistrements.", "Recorded balance": "Solde enregistré", "Check against the real balance": "Comparer au solde réel", "Real balance now": "Solde réel maintenant", "Record the difference": "Enregistrer la différence", "No movements yet.": "Aucun mouvement pour l'instant.", "The records match.": "Les enregistrements correspondent.", "Enter the real balance.": "Entrez le solde réel.", "Checked against real balance": "Comparé au solde réel", "Transfer to": "Transfert vers", "Transfer from": "Transfert depuis", "Sale": "Vente", "Purchase": "Achat", "Expense": "Dépense", "Other income": "Autres revenus"});
   Object.assign(FR, {"Request payment (MTN, Orange, PayPal, bank)": "Demander un paiement (MTN, Orange, PayPal, banque)", "Payment details (MTN, Orange, PayPal, bank)": "Coordonnées de paiement (MTN, Orange, PayPal, banque)", "Payment requests (MTN, Orange, PayPal)": "Demandes de paiement (MTN, Orange, PayPal)"});
+  Object.assign(FR, {"Pay, then get your code": "Payez, puis recevez votre code", "Your phone code": "Le code de votre téléphone", "Activate now": "Activer maintenant", "Check for my code": "Vérifier mon code", "Your activation code is ready.": "Votre code d'activation est prêt.", "No code yet. After you pay, your seller sends it here.": "Pas encore de code. Après votre paiement, votre vendeur l'envoie ici.", "Looking for your code…": "Recherche de votre code…", "Your last code was already activated.": "Votre dernier code est déjà activé."});
   Object.assign(FR, {"Select the code above and copy it": "Sélectionnez le code ci-dessus et copiez-le"});
   Object.assign(FR, {"QR code on invoices": "Code QR sur les factures", "Total in words on invoices": "Total en lettres sur les factures", "Show": "Afficher", "Scan to read the invoice summary": "Scannez pour lire le résumé de la facture"});
   function trPart(c) { var r = FR[c]; return r !== undefined ? r : trRule(c); }
@@ -10882,7 +10883,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
   var TRIAL_DAYS = 1;         /* free days from the first opening */
   var LIC_CONTACT = "237651279347", CONTACT_TXT = "00237 651 279 347";   /* the seller's WhatsApp and call number, shown to customers */
   var LIC_PUB = {kty: "EC", crv: "P-256", x: "Ym5XlL12_Plr7xWK69ZIc1RLuoneKTqxc9vLogVEQ4A", y: "zKUsGJEWs2Hhp0XYhxIDkjwMhoNq0JVlfPxiEApkN8E", ext: true};   /* the public half only: it can check a code, not make one */
-  var LIC_PAY = "";            /* address of the payment service (see the private setup guide). Empty = no "Pay now" box */
+  var LIC_PAY = "https://gg-pay.sunrisedevelopment94.workers.dev";            /* address of the payment service (see the private setup guide). Empty = no "Pay now" box */
   var LIC_KEY = "stockroom.lic", DAYMS = 86400000;
   function licLoad() {
     var d = null; try { d = JSON.parse(localStorage.getItem(LIC_KEY)); } catch (e) {}
@@ -10939,15 +10940,43 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
   /* ---------- pay for a code inside the app (mobile money), only when LIC_PAY is set ---------- */
   var PAYK = "stockroom.pay";
   function payOn() { return /^https:\/\/[a-z0-9.-]+/i.test(LIC_PAY || ""); }
+  /* semi-automatic: the seller makes the code and sends it from the private generator; this card picks it up and shows Activate */
+  function readyHTML(p) {
+    return '<div id="' + p + '-rd" style="margin:0 0 16px;padding:14px;border:1px solid var(--line);border-radius:14px"><div class="label">' + esc(T("Pay, then get your code")) + '</div>' +
+      '<p id="' + p + '-rinfo" class="hint" style="margin:6px 0" hidden></p><div class="sub">' + esc(T("Your phone code")) + ': <b class="mono">' + esc(devCode()) + '</b></div>' +
+      '<div id="' + p + '-rst" role="status" style="margin:8px 0;font-size:14px"></div>' +
+      '<button type="button" class="btn block" id="' + p + '-ract" hidden>' + esc(T("Activate now")) + '</button><button type="button" class="btn ghost block" id="' + p + '-rchk">' + esc(T("Check for my code")) + '</button></div>';
+  }
+  function readyInit(root, p, done) {
+    var card = $("#" + p + "-rd", root); if (!card) return;
+    var st = $("#" + p + "-rst", root), act = $("#" + p + "-ract", root), chk = $("#" + p + "-rchk", root), inf = $("#" + p + "-rinfo", root), code = "", n = 0, stop = false, base = LIC_PAY.replace(/\/+$/, "");
+    var say = function (t, bad) { st.textContent = T(t); st.style.color = bad ? "var(--alert)" : ""; };
+    fetch(base + "/plans").then(function (r) { return r.json(); }).then(function (j) { if (j && typeof j.info === "string" && j.info) { inf.textContent = j.info.slice(0, 300); inf.hidden = false; } }).catch(function () {});
+    function look(manual) {
+      fetch(base + "/ready?dev=" + encodeURIComponent(DEV.toUpperCase())).then(function (r) { return r.json(); }).then(function (j) {
+        if (stop) return;
+        if (j && j.ready && typeof j.code === "string" && j.code.length < 200) {
+          licCheck(j.code).then(function (r) {
+            if (r.err) { if (r.err === "This code was already used.") { stop = true; if (manual) say("Your last code was already activated."); } else if (manual) say(r.err, true); return; }
+            code = j.code; stop = true; say("Your activation code is ready."); act.hidden = false; chk.hidden = true;
+          });
+        } else if (manual) say("No code yet. After you pay, your seller sends it here.");
+      }).catch(function () { if (manual) say("No internet. Try again when you are online.", true); });
+    }
+    act.onclick = function () { licCheck(code).then(function (r) { if (r.err) { say(r.err, true); return; } licApply(r); done(); toast("Licence activated"); }); };
+    chk.onclick = function () { stop = false; say("Looking for your code…"); look(true); };
+    (function tick() { if (stop || n++ > 150 || !document.body.contains(card)) return; look(false); setTimeout(tick, 10000); })();
+  }
   function payHTML(p) {
     if (!payOn()) return "";
-    return '<div id="' + p + '-box" style="margin:0 0 16px;padding:14px;border:1px solid var(--line);border-radius:14px" hidden><div class="label">Pay now with mobile money</div>' +
+    return readyHTML(p) + '<div id="' + p + '-box" style="margin:0 0 16px;padding:14px;border:1px solid var(--line);border-radius:14px" hidden><div class="label">Pay now with mobile money</div>' +
       '<label>Plan<select id="' + p + '-plan"></select></label><label>Mobile money number (MTN or Orange)<input id="' + p + '-ph" inputmode="tel" maxlength="14" placeholder="6XX XXX XXX" autocomplete="tel"></label>' +
       '<button type="button" class="btn block" id="' + p + '-go">Pay and activate</button><div id="' + p + '-st" role="status" style="margin-top:8px;font-size:14px"></div>' +
       '<button type="button" class="btn ghost block" id="' + p + '-chk" style="margin-top:8px" hidden>Check my payment</button></div>';
   }
   function payInit(root, p, done) {
     if (!payOn()) return;
+    readyInit(root, p, done);
     var box = $("#" + p + "-box", root), sel = $("#" + p + "-plan", root), st = $("#" + p + "-st", root), go = $("#" + p + "-go", root), chk = $("#" + p + "-chk", root), busy = false;
     if (!box) return;
     var say = function (t, bad) { st.textContent = T(t); st.style.color = bad ? "var(--alert)" : ""; };
