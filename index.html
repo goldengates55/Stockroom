@@ -413,7 +413,7 @@ header.top h1{font-size:21px}
      The screens are written in English in the code. With French on, a translator rewrites every piece of text the page shows,
      and the text that goes into receipts, PDFs and CSV files, using the word list and patterns below.
      The choice belongs to this phone and browser, so it is kept apart from your business data and backups. */
-  var APP_VERSION = "3.23", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
+  var APP_VERSION = "3.24", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
   try {
     var savedLang = localStorage.getItem(LANG_KEY);
     if (savedLang === "fr" || savedLang === "en") LANG = savedLang;
@@ -11053,17 +11053,18 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
   }
   /* coming back from the payment page: if a payment was started in the last day, check it quietly and activate */
   /* a running account: time your seller adds or takes off arrives by itself (no tap needed), when the phone is online */
-  var pickAt = 0;
+  var pickAt = 0, pickGo = null;
   function sellerPickup() {
     if (!payOn() || !LIC_ON) return;
     var go = function () {
       if (Date.now() - pickAt < 120000) return; pickAt = Date.now();
-      fetch(LIC_PAY.replace(/\/+$/, "") + "/ready?dev=" + encodeURIComponent(DEV)).then(function (r) { return r.json(); }).then(function (j) {
+      var st = licState();
+      fetch(LIC_PAY.replace(/\/+$/, "") + "/ready?dev=" + encodeURIComponent(DEV) + "&k=" + st.kind + "&e=" + (st.kind === "life" ? -1 : st.end || 0) + "&v=" + APP_VERSION).then(function (r) { return r.json(); }).then(function (j) {
         if (!j || !j.ready || !j.code) return;
         licCheck(j.code).then(function (r) { if (r.err) return; licApply(r); render(); expiredGate(); toast(r.adj ? "Licence updated" : "Licence activated"); });
       }).catch(function () {});
     };
-    go();
+    go(); pickGo = function () { pickAt = 0; go(); };
     document.addEventListener("visibilitychange", function () { if (!document.hidden) go(); });
     setInterval(go, 600000);
   }
@@ -11084,6 +11085,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
   }
   function licApply(r) {
     var now = licNow();
+    if (pickGo) setTimeout(pickGo, 1500);   /* tell the seller the new state */
     if (r.adj) {
       var tEnd = LIC.t0 + TRIAL_DAYS * DAYMS, base = LIC.exp > now ? LIC.exp : (tEnd > now ? tEnd : now);
       if (r.adj === 1) LIC.exp = base - r.ms;
