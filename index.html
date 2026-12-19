@@ -413,7 +413,7 @@ header.top h1{font-size:21px}
      The screens are written in English in the code. With French on, a translator rewrites every piece of text the page shows,
      and the text that goes into receipts, PDFs and CSV files, using the word list and patterns below.
      The choice belongs to this phone and browser, so it is kept apart from your business data and backups. */
-  var APP_VERSION = "3.19", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
+  var APP_VERSION = "3.20", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
   try {
     var savedLang = localStorage.getItem(LANG_KEY);
     if (savedLang === "fr" || savedLang === "en") LANG = savedLang;
@@ -881,6 +881,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
   Object.assign(FR, {"Please pay {a} by PayPal here: {n}. Reference: {r}. Thank you!": "Veuillez payer {a} par PayPal ici : {n}. Référence : {r}. Merci !", "PayPal currency": "Devise PayPal", "Rate": "Taux", "Your PayPal.me name": "Votre nom PayPal.me", "PayPal uses its own exchange rate and fees.": "PayPal applique son propre taux de change et ses frais.", "Enter the rate: how much of your currency makes 1 unit of the PayPal currency.": "Entrez le taux : combien de votre devise font 1 unité de la devise PayPal.", "Enter your PayPal.me name first.": "Entrez d'abord votre nom PayPal.me."});
   Object.assign(FR, {"Money accounts": "Comptes d'argent", "Money accounts is a record of where your own money is: the cash drawer, the safe, the bank, your mobile money and PayPal. Enter how much is in each one now. From then on, sales, expenses and top-ups are added to the right account, and you can record transfers and check the balances against the real ones. The app does not hold any money.": "Comptes d'argent est un registre de l'endroit où se trouve votre propre argent : le tiroir-caisse, le coffre, la banque, votre mobile money et PayPal. Entrez ce qu'il y a dans chacun maintenant. Ensuite, les ventes, dépenses et recharges sont ajoutées au bon compte, et vous pouvez noter des transferts et comparer les soldes aux soldes réels. L'application ne détient aucun argent.", "Count from": "Compter à partir de", "days ago": "jours", "Cash drawer": "Tiroir-caisse", "Safe": "Coffre", "Bank": "Banque", "PayPal and online": "PayPal et en ligne", "Enter valid amounts.": "Entrez des montants valides.", "Save the opening balances": "Enregistrer les soldes d'ouverture", "Start": "Commencer", "Opening balances": "Soldes d'ouverture", "All your money": "Tout votre argent", "Owed to customers (wallets)": "Dû aux clients (portefeuilles)", "Money that is yours": "L'argent qui est à vous", "You owe customers more than the money recorded here. Check your accounts.": "Vous devez aux clients plus que l'argent enregistré ici. Vérifiez vos comptes.", "Move money": "Déplacer de l'argent", "Counting from": "Compté depuis", "Tap an account to see its movements and check it against the real balance.": "Touchez un compte pour voir ses mouvements et le comparer au solde réel.", "Record money moved from one of your accounts to another, for example cash to the bank, or a MoMo withdrawal. The fee, if any, is taken from the account you move it from.": "Notez l'argent déplacé d'un de vos comptes à un autre, par exemple des espèces vers la banque, ou un retrait MoMo. Les frais éventuels sont pris sur le compte d'où vient l'argent.", "Fee (optional)": "Frais (facultatif)", "Choose two different accounts.": "Choisissez deux comptes différents.", "Saved. That account is now below 0: check your records.": "Enregistré. Ce compte est maintenant sous 0 : vérifiez vos enregistrements.", "Recorded balance": "Solde enregistré", "Check against the real balance": "Comparer au solde réel", "Real balance now": "Solde réel maintenant", "Record the difference": "Enregistrer la différence", "No movements yet.": "Aucun mouvement pour l'instant.", "The records match.": "Les enregistrements correspondent.", "Enter the real balance.": "Entrez le solde réel.", "Checked against real balance": "Comparé au solde réel", "Transfer to": "Transfert vers", "Transfer from": "Transfert depuis", "Sale": "Vente", "Purchase": "Achat", "Expense": "Dépense", "Other income": "Autres revenus"});
   Object.assign(FR, {"Request payment (MTN, Orange, PayPal, bank)": "Demander un paiement (MTN, Orange, PayPal, banque)", "Payment details (MTN, Orange, PayPal, bank)": "Coordonnées de paiement (MTN, Orange, PayPal, banque)", "Payment requests (MTN, Orange, PayPal)": "Demandes de paiement (MTN, Orange, PayPal)"});
+  Object.assign(FR, {"Buy or renew online": "Acheter ou renouveler en ligne", "Name (optional)": "Nom (facultatif)", "WhatsApp number (optional)": "Numéro WhatsApp (facultatif)", "You will go to a secure payment page where you choose MTN or Orange Money and confirm with your PIN. Never share your PIN with anyone. You come back here afterwards.": "Vous irez sur une page de paiement sécurisée où vous choisissez MTN ou Orange Money et confirmez avec votre code PIN. Ne partagez jamais votre PIN. Vous revenez ici ensuite.", "Pay online": "Payer en ligne", "Opening the secure payment page…": "Ouverture de la page de paiement sécurisée…", "Enter your WhatsApp number with 9 digits, or leave it empty.": "Entrez votre numéro WhatsApp à 9 chiffres, ou laissez vide."});
   Object.assign(FR, {"Pay, then get your code": "Payez, puis recevez votre code", "Your phone code": "Le code de votre téléphone", "Activate now": "Activer maintenant", "Check for my code": "Vérifier mon code", "Your activation code is ready.": "Votre code d'activation est prêt.", "No code yet. After you pay, your seller sends it here.": "Pas encore de code. Après votre paiement, votre vendeur l'envoie ici.", "Looking for your code…": "Recherche de votre code…", "Your last code was already activated.": "Votre dernier code est déjà activé."});
   Object.assign(FR, {"Select the code above and copy it": "Sélectionnez le code ci-dessus et copiez-le"});
   Object.assign(FR, {"QR code on invoices": "Code QR sur les factures", "Total in words on invoices": "Total en lettres sur les factures", "Show": "Afficher", "Scan to read the invoice summary": "Scannez pour lire le résumé de la facture"});
@@ -10969,9 +10970,10 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
   }
   function payHTML(p) {
     if (!payOn()) return "";
-    return readyHTML(p) + '<div id="' + p + '-box" style="margin:0 0 16px;padding:14px;border:1px solid var(--line);border-radius:14px" hidden><div class="label">Pay now with mobile money</div>' +
-      '<label>Plan<select id="' + p + '-plan"></select></label><label>Mobile money number (MTN or Orange)<input id="' + p + '-ph" inputmode="tel" maxlength="14" placeholder="6XX XXX XXX" autocomplete="tel"></label>' +
-      '<button type="button" class="btn block" id="' + p + '-go">Pay and activate</button><div id="' + p + '-st" role="status" style="margin-top:8px;font-size:14px"></div>' +
+    return readyHTML(p) + '<div id="' + p + '-box" style="margin:0 0 16px;padding:14px;border:1px solid var(--line);border-radius:14px" hidden><div class="label">' + esc(T("Buy or renew online")) + '</div>' +
+      '<label>Plan<select id="' + p + '-plan"></select></label><label>' + esc(T("Name (optional)")) + '<input id="' + p + '-nm" maxlength="60" autocomplete="name"></label><label>' + esc(T("WhatsApp number (optional)")) + '<input id="' + p + '-ph" inputmode="tel" maxlength="16" placeholder="6XX XXX XXX" autocomplete="tel"></label>' +
+      '<p class="hint" style="margin:8px 0">' + esc(T("You will go to a secure payment page where you choose MTN or Orange Money and confirm with your PIN. Never share your PIN with anyone. You come back here afterwards.")) + '</p>' +
+      '<button type="button" class="btn block" id="' + p + '-go">' + esc(T("Pay online")) + '</button><div id="' + p + '-st" role="status" style="margin-top:8px;font-size:14px"></div>' +
       '<button type="button" class="btn ghost block" id="' + p + '-chk" style="margin-top:8px" hidden>Check my payment</button></div>';
   }
   function payInit(root, p, done) {
@@ -10985,7 +10987,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
     api("/plans").then(function (j) {
       if (!j || !Array.isArray(j.plans) || !j.plans.length) return;
       sel.innerHTML = j.plans.slice(0, 8).map(function (x) { return '<option value="' + esc(String(x.id).slice(0, 20)) + '">' + esc(String(x.label).slice(0, 30)) + " · " + esc(String(x.price)) + " " + esc(String(x.currency || "XAF")) + '</option>'; }).join("");
-      box.hidden = false; if (saved()) chk.hidden = false;
+      box.hidden = false; if (saved()) { chk.hidden = false; if (!busy) { busy = true; go.disabled = true; say("Checking your payment…"); poll(saved().ref, 34); } }
     }).catch(function () {});
     function poll(ref, n) {
       if (n > 40) { busy = false; go.disabled = false; chk.hidden = false; say("Still waiting. If you approved the payment, tap Check my payment in a minute."); return; }
@@ -11004,17 +11006,32 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
     }
     go.onclick = function () {
       if (busy) return;
-      var ph = $("#" + p + "-ph", root).value.replace(/\D/g, ""); if (ph.indexOf("237") === 0 && ph.length === 12) ph = ph.slice(3);
-      if (!/^6\d{8}$/.test(ph)) { say("Enter your MTN or Orange number, 9 digits starting with 6.", true); return; }
-      busy = true; go.disabled = true; say("Sending the payment request…");
-      api("/pay", {dev: DEV.toUpperCase(), plan: sel.value, phone: "237" + ph}).then(function (j) {
-        if (!j.ref) { busy = false; go.disabled = false; say(j.error || "Could not start the payment. Try again.", true); return; }
+      var ph = $("#" + p + "-ph", root).value.replace(/\D/g, ""); if (ph && ph.length === 9) ph = "237" + ph;
+      if (ph && !/^237\d{9}$/.test(ph)) { say("Enter your WhatsApp number with 9 digits, or leave it empty.", true); return; }
+      busy = true; go.disabled = true; say("Opening the secure payment page…");
+      api("/checkout", {dev: DEV.toUpperCase(), plan: sel.value, name: $("#" + p + "-nm", root).value.trim(), contact: ph}).then(function (j) {
+        if (!j.ref || !j.link || !/^https:\/\//.test(j.link)) { busy = false; go.disabled = false; say(j.error || "Could not start the payment. Try again.", true); return; }
         try { localStorage.setItem(PAYK, JSON.stringify({ref: j.ref, t: Date.now()})); } catch (e) {}
-        say("Approve the payment on your phone. Waiting…"); if (j.ussd) st.textContent += " (" + String(j.ussd).slice(0, 20) + ")";
-        poll(j.ref, 0);
+        location.href = j.link;
       }).catch(function () { busy = false; go.disabled = false; say("No internet. Try again when you are online.", true); });
     };
     chk.onclick = function () { var d = saved(); if (!d || busy) return; busy = true; go.disabled = true; say("Checking your payment…"); poll(d.ref, 30); };
+  }
+  /* coming back from the payment page: if a payment was started in the last day, check it quietly and activate */
+  function payResume() {
+    if (!payOn()) return;
+    var d = null; try { d = JSON.parse(localStorage.getItem(PAYK)); } catch (e) {}
+    if (!d || !d.ref || Date.now() - d.t > 864e5) return;
+    var n = 0;
+    (function look() {
+      if (n++ > 6) return;
+      fetch(LIC_PAY.replace(/\/+$/, "") + "/status?ref=" + encodeURIComponent(d.ref)).then(function (r) { return r.json(); }).then(function (j) {
+        if (j && j.status === "paid" && j.code) {
+          licCheck(j.code).then(function (r) { try { localStorage.removeItem(PAYK); } catch (e) {} if (r.err) return; licApply(r); render(); expiredGate(); toast("Licence activated"); });
+        } else if (j && j.status === "failed") { try { localStorage.removeItem(PAYK); } catch (e) {} }
+        else setTimeout(look, 8000);
+      }).catch(function () {});
+    })();
   }
   function licApply(r) {
     var now = licNow();
@@ -11471,7 +11488,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}   /* asks the browser not to clear this data when space runs low */
   try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock("portrait").catch(function () {}); } catch (e) {}   /* keeps the screen upright where the phone allows it */
   startTr();
-  expiredGate();
+  expiredGate(); try { payResume(); } catch (e) {}
   if (pinCfg()) { LOCKED = true; ROLE = "staff"; showLock(); }   /* locked until a PIN is entered; nothing sensitive is shown meanwhile */
   try { logSnap(); } catch (e) {}
   fsApply();
