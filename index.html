@@ -413,7 +413,7 @@ header.top h1{font-size:21px}
      The screens are written in English in the code. With French on, a translator rewrites every piece of text the page shows,
      and the text that goes into receipts, PDFs and CSV files, using the word list and patterns below.
      The choice belongs to this phone and browser, so it is kept apart from your business data and backups. */
-  var APP_VERSION = "3.24", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
+  var APP_VERSION = "3.26", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
   try {
     var savedLang = localStorage.getItem(LANG_KEY);
     if (savedLang === "fr" || savedLang === "en") LANG = savedLang;
@@ -886,6 +886,8 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
   Object.assign(FR, {"Buy or renew online": "Acheter ou renouveler en ligne", "Name (optional)": "Nom (facultatif)", "WhatsApp number (optional)": "Numéro WhatsApp (facultatif)", "You will go to a secure payment page where you choose MTN or Orange Money and confirm with your PIN. Never share your PIN with anyone. You come back here afterwards.": "Vous irez sur une page de paiement sécurisée où vous choisissez MTN ou Orange Money et confirmez avec votre code PIN. Ne partagez jamais votre PIN. Vous revenez ici ensuite.", "Pay online": "Payer en ligne", "Opening the secure payment page…": "Ouverture de la page de paiement sécurisée…", "Enter your WhatsApp number with 9 digits, or leave it empty.": "Entrez votre numéro WhatsApp à 9 chiffres, ou laissez vide."});
   Object.assign(FR, {"Pay, then get your code": "Payez, puis recevez votre code", "Your phone code": "Le code de votre téléphone", "Activate now": "Activer maintenant", "Check for my code": "Vérifier mon code", "Your activation code is ready.": "Votre code d'activation est prêt.", "No code yet. After you pay, your seller sends it here.": "Pas encore de code. Après votre paiement, votre vendeur l'envoie ici.", "Looking for your code…": "Recherche de votre code…", "Your last code was already activated.": "Votre dernier code est déjà activé."});
   Object.assign(FR, {"Licence updated": "Licence mise à jour", "This is a lifetime licence. Ask your seller for a code that sets the time.": "C'est une licence à vie. Demandez à votre vendeur un code qui fixe la durée."});
+  Object.assign(FR, {"Ask customers what you should stock next. Share the question on WhatsApp, then tap + each time a customer replies with a choice.": "Demandez à vos clients ce que vous devriez stocker ensuite. Partagez la question sur WhatsApp, puis touchez + à chaque réponse d'un client.", "Ask for a reason when a bulk price change is this percent or more": "Demander une raison quand un changement de prix en masse atteint ce pourcentage", "Back to school display": "Présentoir de rentrée", "Best hours for breaks": "Meilleures heures pour les pauses", "Category profit change": "Variation du profit de la catégorie", "Choices, one per line (2 to 6)": "Choix, un par ligne (2 à 6)", "Choose a date.": "Choisissez une date.", "Delete this?": "Supprimer ceci ?", "Difference to ask the supplier about": "Écart à demander au fournisseur", "Enter at least 2 choices.": "Saisissez au moins 2 choix.", "Enter the question.": "Saisissez la question.", "Enter what changes.": "Saisissez ce qui change.", "Fewest staff while open": "Personnel minimum à l'ouverture", "Friday": "Vendredi", "From the last 4 weeks of sales, this shows how many staff you need each hour and the quietest hours for staff breaks. These are suggestions to plan with.": "D'après les 4 dernières semaines de ventes, voici le personnel nécessaire à chaque heure et les heures les plus calmes pour les pauses. Ce sont des suggestions pour planifier.", "Grew the category: the other items held up.": "A fait croître la catégorie : les autres articles ont tenu.", "Invoice price": "Prix facturé", "Invoiced qty": "Qté facturée", "Item or promotion item": "Article ou article en promotion", "Items one person handles per hour": "Articles traités par une personne par heure", "Items to pull (optional)": "Articles à retirer (facultatif)", "Match what you ordered, what really arrived and what the supplier charged. Change the numbers to what the invoice and the delivery show. Differences are worked out for you.": "Comparez ce que vous avez commandé, ce qui est vraiment arrivé et ce que le fournisseur a facturé. Mettez les chiffres de la facture et de la livraison. Les écarts sont calculés pour vous.", "Message the supplier": "Écrire au fournisseur", "Monday": "Lundi", "Mostly took sales from the other items. The category did not grow much.": "A surtout pris des ventes aux autres articles. La catégorie n'a pas beaucoup progressé.", "New reset": "Nouveau changement", "New vote": "Nouveau vote", "No clear effect yet.": "Pas encore d'effet net.", "No sales of this item or its category in these periods.": "Aucune vente de cet article ou de sa catégorie sur ces périodes.", "No sales with a time on this weekday yet.": "Aucune vente horodatée ce jour de la semaine pour l'instant.", "Not enough busy hours to suggest.": "Pas assez d'heures chargées pour suggérer.", "Notes": "Notes", "Notes (optional)": "Notes (facultatif)", "Now": "Maintenant", "Ordered": "Commandé", "Other items in the category": "Autres articles de la catégorie", "Other items, biggest drop first": "Autres articles, plus forte baisse d'abord", "Pay per staff hour (optional)": "Paie par heure de personnel (facultatif)", "Plan a shelf or display change weeks ahead. Write what must be pulled and what to prepare, and share the list with your team.": "Planifiez un changement de rayon ou de présentoir des semaines à l'avance. Notez ce qu'il faut retirer et préparer, et partagez la liste avec votre équipe.", "Please check and send a corrected invoice or credit note.": "Merci de vérifier et d'envoyer une facture corrigée ou un avoir.", "Print new shelf tags": "Imprimer les nouvelles étiquettes de rayon", "Profit here is selling price minus cost, before sale discounts.": "Le profit ici est le prix de vente moins le coût, avant remises de vente.", "Pull": "Retirer", "Recent bulk price changes": "Changements de prix en masse récents", "Reply with the number of your choice. Thank you!": "Répondez avec le numéro de votre choix. Merci !", "Reset": "Changement", "Saturday": "Samedi", "Shows whether a new item or a promotion really grew the profit of its category, or only took sales from the other items next to it. It compares the last period with the period before it.": "Montre si un nouvel article ou une promotion a vraiment fait croître le profit de sa catégorie, ou a seulement pris des ventes aux articles voisins. Compare la dernière période à la précédente.", "Staff hours needed": "Heures de personnel nécessaires", "Sunday": "Dimanche", "The category earned less than before.": "La catégorie a rapporté moins qu'avant.", "The invoice matches the order and the delivery.": "La facture correspond à la commande et à la livraison.", "This is a big price change. Why is it needed? (required)": "C'est un gros changement de prix. Pourquoi est-il nécessaire ? (obligatoire)", "Thursday": "Jeudi", "Tuesday": "Mardi", "Wednesday": "Mercredi", "What changes": "Ce qui change", "Which should we stock next month?": "Que devrions-nous stocker le mois prochain ?", "about your invoice for order": "à propos de votre facture pour la commande", "invoiced for more than received": "facturé plus que reçu", "price up from": "prix passé de", "short by": "manque", "Category effect": "Effet sur la catégorie", "Reset calendar": "Calendrier des changements", "Staff hours and breaks": "Heures de personnel et pauses", "Supplier invoice check": "Contrôle facture fournisseur", "Customer votes": "Votes des clients"});
+  Object.assign(FR, {"Add the usual checks": "Ajouter les contrôles habituels", "All clear": "Tout est en ordre", "Another delivery is close to this time": "Une autre livraison est proche de cette heure", "Arrived": "Arrivée", "Average sale": "Vente moyenne", "Batches expiring within 7 days": "Lots qui expirent sous 7 jours", "Beef, whole carcass": "Bœuf, carcasse entière", "Branch ranking": "Classement des points de vente", "Came out": "Sorti", "Choose the items": "Choisir les articles", "Choose the items below.": "Choisissez les articles ci-dessous.", "Date and time": "Date et heure", "Deliveries expected today": "Livraisons attendues aujourd'hui", "Delivery slots": "Créneaux de livraison", "Done today": "Fait aujourd'hui", "Enter every how many days.": "Indiquez tous les combien de jours.", "Enter the customer and what they get.": "Indiquez le client et ce qu’il reçoit.", "Enter the item.": "Indiquez l'article.", "Enter the supplier.": "Indiquez le fournisseur.", "Enter what to check.": "Indiquez ce qu’il faut contrôler.", "Enter what went in and what came out.": "Indiquez ce qui est entré et ce qui est sorti.", "Every (days)": "Tous les (jours)", "Fire extinguishers": "Extincteurs", "First delivery": "Première livraison", "For butcher, deli and bakery items: write what went in (raw weight or flour) and what came out (finished weight). A falling yield means trimming waste, over-portioning or a scale that has drifted.": "Pour la boucherie, la charcuterie et la boulangerie : notez ce qui est entré (poids brut ou farine) et ce qui est sorti (poids fini). Un rendement qui baisse signale des pertes de parage, des portions trop grandes ou une balance déréglée.", "For customers who buy the same things every week or month. The app shows who is due, and moves the date on when you mark it delivered.": "Pour les clients qui achètent les mêmes choses chaque semaine ou chaque mois. L'appli montre qui est à livrer et avance la date quand vous marquez livré.", "For items you make or cut fresh each day. Pick them once. The app suggests how much to prepare tomorrow from what sold on the same weekday in the last 4 weeks, and cuts back when too much was thrown away.": "Pour les articles que vous préparez ou découpez chaque jour. Choisissez-les une fois. L'appli propose la quantité à préparer demain d'après les ventes du même jour de la semaine ces 4 dernières semaines, et réduit si trop a été jeté.", "Fridge and freezer service": "Entretien frigos et congélateurs", "Give each supplier a time to deliver so trucks do not queue at your door. The app warns when two deliveries are close together.": "Donnez à chaque fournisseur une heure de livraison pour que les camions ne fassent pas la queue. L'appli prévient quand deux livraisons sont proches.", "Inspections and checks": "Inspections et contrôles", "Inspections due": "Contrôles à faire", "Invoices past their due date": "Factures échues", "Keep the dates of legal and safety checks: scale verification, fire extinguishers, fridge service, pest control. Mark one done and the next date is set for you.": "Gardez les dates des contrôles légaux et de sécurité : vérification des balances, extincteurs, entretien des frigos, dératisation. Marquez-en un fait et la prochaine date est fixée pour vous.", "Last done": "Dernier fait", "Low or out of stock": "Stock bas ou épuisé", "Match": "Aligner", "Morning briefing": "Point du matin", "Negative stock": "Stock négatif", "New batch": "Nouveau lot", "New slot": "Nouveau créneau", "New standing order": "Nouvelle commande récurrente", "Next due": "Prochaine échéance", "No sales in the last 90 days yet.": "Aucune vente ces 90 derniers jours.", "Nothing here is out of stock.": "Rien ici n’est en rupture.", "Now in stock": "En stock maintenant", "Only what needs your attention before you open. If a line is not here, it is fine.": "Seulement ce qui demande votre attention avant l'ouverture. Si une ligne n'y est pas, tout va bien.", "Pest control": "Dératisation", "Prep for": "Préparation pour", "Prep sheet": "Fiche de préparation", "Price (optional)": "Prix (facultatif)", "Price watch": "Veille des prix", "Ranks your places (shops, branches, stores) by profit, with margin, basket size and how much was left unpaid.": "Classe vos lieux (boutiques, succursales, magasins) par bénéfice, avec la marge, le panier moyen et la part restée impayée.", "Recent batches": "Lots récents", "Repeats every (days)": "Se répète tous les (jours)", "Resets due within 3 days": "Réaménagements sous 3 jours", "Rice 25 kg, oil 5 L": "Riz 25 kg, huile 5 L", "Scale verification": "Vérification des balances", "Share on WhatsApp": "Partager sur WhatsApp", "Standing orders": "Commandes récurrentes", "Standing orders due": "Commandes récurrentes à livrer", "Straight to the shelf": "Directement en rayon", "Tell supplier": "Prévenir le fournisseur", "Their price": "Leur prix", "Their price is below your cost. Match anyway?": "Leur prix est inférieur à votre coût. Aligner quand même ?", "Thrown away": "Jeté", "Today": "Aujourd'hui", "Tomorrow is": "Demain, c’est", "Unit": "Unité", "Usually sold": "Vendu en général", "Went in": "Entré", "What": "Quoi", "What they get": "Ce qu’ils reçoivent", "When a delivery arrives, items already out of stock or low go straight to the shelf instead of the back room.": "Quand une livraison arrive, les articles déjà en rupture ou presque vont directement en rayon au lieu de la réserve.", "Yesterday's cash was not counted and closed": "La caisse d'hier n'a pas été comptée ni clôturée", "Yield tracker": "Suivi du rendement", "You have one place. Add another place in Settings to compare.": "Vous avez un seul lieu. Ajoutez-en un autre dans les Réglages pour comparer.", "Your 30 most bought items are the ones customers use to judge your prices. Write what a nearby shop charges. You see where you are dearer, and can match the price in one tap.": "Vos 30 articles les plus achetés servent aux clients à juger vos prix. Notez le prix d'une boutique voisine. Vous voyez où vous êtes plus cher et pouvez vous aligner en un geste.", "batches": "lots", "below the usual yield": "sous le rendement habituel", "every": "tous les", "please deliver on": "merci de livrer le", "your regular order is ready": "votre commande habituelle est prête"});
   Object.assign(FR, {"Select the code above and copy it": "Sélectionnez le code ci-dessus et copiez-le"});
   Object.assign(FR, {"QR code on invoices": "Code QR sur les factures", "Total in words on invoices": "Total en lettres sur les factures", "Show": "Afficher", "Scan to read the invoice summary": "Scannez pour lire le résumé de la facture"});
   function trPart(c) { var r = FR[c]; return r !== undefined ? r : trRule(c); }
@@ -1048,7 +1050,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
     s.csl = (Array.isArray(s.csl) ? s.csl : []).slice(-200).map(function (r) { return r && typeof r === "object" && String(r.sup || "").trim() && isFinite(+r.amt) && +r.date > 0 ? {id: Math.round(+r.id) || 0, sup: String(r.sup).trim().slice(0, 60), amt: +r.amt, date: +r.date} : null; }).filter(Boolean);
     s.hct = (Array.isArray(s.hct) ? s.hct : []).map(function (x) { return String(x || "").trim().slice(0, 40); }).filter(Boolean).slice(0, 12); if (!s.hct.length) delete s.hct;
     s.bagl = isFinite(+s.bagl) && +s.bagl > 0 ? Math.min(500, +s.bagl) : 20; s.bagp = isFinite(+s.bagp) && +s.bagp >= 0 ? Math.min(1000, Math.round(+s.bagp)) : 5;
-    ["vth", "pff", "lab", "sfl", "exa", "exs"].forEach(function (k) { s[k] = isFinite(+s[k]) && +s[k] > 0 ? Math.round(+s[k] * 100) / 100 : 0; if (!s[k]) delete s[k]; });
+    ["vth", "pff", "lab", "sfl", "exa", "exs", "bpt", "lph", "lmn", "lwg"].forEach(function (k) { s[k] = isFinite(+s[k]) && +s[k] > 0 ? Math.round(+s[k] * 100) / 100 : 0; if (!s[k]) delete s[k]; });
     s.labx = isFinite(+s.labx) && +s.labx >= 1 && +s.labx <= 5 ? Math.round(+s.labx * 100) / 100 : 1; if (s.labx === 1) delete s.labx;
     s.cpk = (Array.isArray(s.cpk) ? s.cpk : []).slice(-60).map(function (r) { return r && typeof r === "object" && +r.date > 0 && +r.amt >= 0 ? {id: Math.round(+r.id) || 0, date: +r.date, amt: Math.round(+r.amt * 100) / 100, note: String(r.note || "").slice(0, 60)} : null; }).filter(Boolean);
     s.rbt = (Array.isArray(s.rbt) ? s.rbt : []).slice(-200).map(function (r) { return r && typeof r === "object" && +r.pid > 0 && +r.per > 0 && +r.from > 0 && +r.to >= +r.from ? {id: Math.round(+r.id) || 0, pid: Math.round(+r.pid), per: Math.round(+r.per * 100) / 100, from: +r.from, to: +r.to, sup: String(r.sup || "").slice(0, 40), done: !!r.done} : null; }).filter(Boolean);
@@ -1066,6 +1068,15 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
         adj: (Array.isArray(m.adj) ? m.adj : []).slice(-2000).map(function (r) { return r && ok(r.acct) && isFinite(+r.amt) && +r.amt !== 0 && +r.date > 0 ? {id: Math.round(+r.id) || 0, date: +r.date, acct: r.acct, amt: Math.round(+r.amt * 100) / 100, note: String(r.note || "").slice(0, 40), by: String(r.by || "").slice(0, 30)} : null; }).filter(Boolean)};
     })();
     s.pif = (Array.isArray(s.pif) ? s.pif : []).slice(-300).map(function (r) { return r && typeof r === "object" && String(r.name || "").trim() && +r.qty > 0 && (r.kind === "give" || r.kind === "take") && +r.date > 0 ? {id: Math.round(+r.id) || 0, name: String(r.name).trim().slice(0, 40), qty: Math.round(+r.qty), kind: r.kind, date: +r.date} : null; }).filter(Boolean);
+    s.rst = (Array.isArray(s.rst) ? s.rst : []).slice(-100).map(function (r) { return r && typeof r === "object" && String(r.name || "").trim() && +r.date > 0 ? {id: Math.round(+r.id) || 0, name: String(r.name).trim().slice(0, 50), date: +r.date, pull: String(r.pull || "").slice(0, 120), note: String(r.note || "").slice(0, 120), done: r.done ? 1 : 0} : null; }).filter(Boolean);
+    s.vts = (Array.isArray(s.vts) ? s.vts : []).slice(-60).map(function (v) { var o = v && Array.isArray(v.opts) ? v.opts.slice(0, 6).map(function (x) { return x && String(x.t || "").trim() ? {t: String(x.t).trim().slice(0, 40), n: Math.max(0, Math.round(+x.n) || 0)} : null; }).filter(Boolean) : []; return v && typeof v === "object" && String(v.title || "").trim() && o.length > 1 && +v.date > 0 ? {id: Math.round(+v.id) || 0, title: String(v.title).trim().slice(0, 80), date: +v.date, opts: o} : null; }).filter(Boolean);
+    var nl = function (a, mx, f) { return (Array.isArray(a) ? a : []).slice(-mx).map(function (r) { return r && typeof r === "object" ? f(r) : null; }).filter(Boolean); }, tx = function (v, n) { return String(v || "").trim().slice(0, n); }, ok = function (v) { return isFinite(+v) && +v > 0 ? +v : 0; };
+    s.yld = nl(s.yld, 200, function (r) { return tx(r.name, 40) && ok(r.inQ) && +r.outQ >= 0 && ok(r.date) ? {id: Math.round(+r.id) || 0, date: +r.date, name: tx(r.name, 40), inQ: +r.inQ, outQ: +r.outQ, unit: tx(r.unit, 6) || "kg", note: tx(r.note, 40)} : null; });
+    s.dck = nl(s.dck, 100, function (r) { return tx(r.sup, 40) && ok(r.date) ? {id: Math.round(+r.id) || 0, sup: tx(r.sup, 40), date: +r.date, note: tx(r.note, 60), done: r.done ? 1 : 0} : null; });
+    s.cpr = nl(s.cpr, 300, function (r) { return ok(r.pid) && ok(r.price) ? {pid: +r.pid, price: +r.price, date: ok(r.date)} : null; });
+    s.cmp = nl(s.cmp, 60, function (r) { return tx(r.name, 50) ? {id: Math.round(+r.id) || 0, name: tx(r.name, 50), every: Math.min(3650, Math.round(ok(r.every))), due: +r.due > 0 ? +r.due : 0, last: +r.last > 0 ? +r.last : 0} : null; });
+    s.sub = nl(s.sub, 100, function (r) { return tx(r.name, 40) && tx(r.items, 100) && ok(r.next) && ok(r.every) ? {id: Math.round(+r.id) || 0, name: tx(r.name, 40), items: tx(r.items, 100), price: ok(r.price), every: Math.min(365, Math.round(+r.every)), next: +r.next} : null; });
+    s.prp = (Array.isArray(s.prp) ? s.prp : []).slice(0, 60).map(function (x) { return Math.round(+x) || 0; }).filter(Boolean);
     s.sdl = (Array.isArray(s.sdl) ? s.sdl : []).slice(-500).map(function (r) { return r && typeof r === "object" && String(r.partner || "").trim() && String(r.what || "").trim() && +r.kg > 0 && +r.date > 0 ? {id: Math.round(+r.id) || 0, partner: String(r.partner).trim().slice(0, 40), what: String(r.what).trim().slice(0, 40), kg: Math.round(+r.kg * 100) / 100, date: +r.date} : null; }).filter(Boolean);
     s.tcm = (s.tcm && typeof s.tcm === "object" && !Array.isArray(s.tcm)) ? s.tcm : {}; Object.keys(s.tcm).forEach(function (k) { var v = +s.tcm[k]; if (!isFinite(v) || v < 0 || v > 100) delete s.tcm[k]; else s.tcm[k] = Math.round(v * 100) / 100; });
     s.bnd = (Array.isArray(s.bnd) ? s.bnd : []).slice(0, 40).map(function (b) { if (!b || typeof b !== "object") return null; var ids = (Array.isArray(b.pids) ? b.pids : []).map(Number).filter(function (x, i, a) { return x > 0 && a.indexOf(x) === i; }).slice(0, 4), pc = Math.min(100, Math.round(+b.pct * 100) / 100); if (ids.length < 2 || !(pc > 0)) return null; return {id: Math.round(+b.id) || 0, name: String(b.name || "").trim().slice(0, 40) || "Bundle", pids: ids, pct: pc, on: b.on !== false}; }).filter(Boolean);
@@ -3230,13 +3241,16 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
   }
   function vtSheet() {
     var L = S.moves.filter(function (m) { return /\(approved by /.test(m.reason); }).slice(0, 25);
+    var BL = (S.log || []).filter(function (e) { return e.k === "Bulk price change"; }).slice(0, 15);
     openSheet("Big write-off rule",
       '<p class="hint" style="margin:0 0 12px">' + esc(T("When stock worth this much or more (at cost) is taken out, the app asks for a written reason and the name of the person who approves it. Both are saved in the stock history. Leave it empty to switch the rule off.")) + '</p>' +
+      '<label>' + esc(T("Ask for a reason when a bulk price change is this percent or more")) + '<input id="vt-b" inputmode="decimal" maxlength="3" value="' + esc(S.bpt || "") + '" autocomplete="off" placeholder="20"></label>' +
       '<label>' + esc(T("Ask for a reason from this value")) + '<input id="vt-v" inputmode="decimal" maxlength="10" value="' + esc(S.vth || "") + '" autocomplete="off"></label><div class="err" id="err"></div><button type="button" class="btn block" id="vt-s">' + esc(T("Save")) + '</button>' +
       '<div class="label" style="margin:16px 0 8px">' + esc(T("Recent big write-offs")) + '</div>' +
-      '<div class="list">' + (L.length ? L.map(function (m) { return '<div class="item"><div class="main"><div class="name">' + esc(m.name) + ' ' + (-m.d) + '</div><div class="sub">' + esc(dateTxt(m.date) + " · " + m.reason) + '</div></div></div>'; }).join("") : '<div class="empty">' + esc(T("None yet.")) + '</div>') + '</div>',
+      '<div class="list">' + (L.length ? L.map(function (m) { return '<div class="item"><div class="main"><div class="name">' + esc(m.name) + ' ' + (-m.d) + '</div><div class="sub">' + esc(dateTxt(m.date) + " · " + m.reason) + '</div></div></div>'; }).join("") : '<div class="empty">' + esc(T("None yet.")) + '</div>') + '</div>' +
+      '<div class="label" style="margin:16px 0 8px">' + esc(T("Recent bulk price changes")) + '</div><div class="list">' + (BL.length ? BL.map(function (e) { return '<div class="item"><div class="main"><div class="sub">' + esc(dateTxt(e.t) + (e.by ? " · " + e.by : "")) + '</div><div class="name">' + esc(e.d) + '</div></div></div>'; }).join("") : '<div class="empty">' + esc(T("None yet.")) + '</div>') + '</div>',
       function (root) {
-        $("#vt-s", root).onclick = function () { var v = $("#vt-v", root).value.trim(), n = v === "" ? 0 : num(v); if (!(n >= 0) || isNaN(n)) { $("#err", root).textContent = T("Enter a valid amount."); return; } if (n > 0) S.vth = Math.round(n * 100) / 100; else delete S.vth; save(); toast("Saved"); vtSheet(); };
+        $("#vt-s", root).onclick = function () { var v = $("#vt-v", root).value.trim(), n = v === "" ? 0 : num(v); if (!(n >= 0) || isNaN(n)) { $("#err", root).textContent = T("Enter a valid amount."); return; } if (n > 0) S.vth = Math.round(n * 100) / 100; else delete S.vth; var bb = $("#vt-b", root).value.trim(), bn = bb === "" ? 0 : num(bb); if (bn > 0 && bn < 1000) S.bpt = Math.round(bn * 10) / 10; else delete S.bpt; save(); toast("Saved"); vtSheet(); };
       });
   }
   /* margin waterfall: from sales down to what is really left */
@@ -3597,6 +3611,359 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
       function (root) {
         root.querySelectorAll("[data-pg]").forEach(function (b) { b.onclick = function () { var x = L[+b.dataset.pg]; if (!x) return; S.pif.push({id: nid(), name: x.name, qty: 1, kind: "take", date: Date.now()}); save(); toast("Saved"); pifSheet(); }; });
         $("#pf-add", root).onclick = function () { var n = $("#pf-n", root).value.trim(), q = Math.round(num($("#pf-q", root).value)); if (!n) { $("#err", root).textContent = T("Enter the item."); return; } if (!(q > 0)) { $("#err", root).textContent = T("Enter how many."); return; } S.pif.push({id: nid(), name: n.slice(0, 40), qty: q, kind: "give", date: Date.now()}); save(); toast("Saved"); pifSheet(); };
+      });
+  }
+  /* ---------- v3.25: category effect, reset calendar, staff hours, supplier invoice check, customer votes ---------- */
+  var CNH = {d: 30};
+  function cnhCalc(pid, d) {
+    var p = prod(pid); if (!p) return null;
+    var t1 = Date.now(), t0 = t1 - d * 864e5, tb = t0 - d * 864e5, A = {}, B = {}, fa = 0, fb = 0;
+    S.orders.forEach(function (o) {
+      if (o.kind !== "sale" || o.status !== "completed" || o.date < tb) return;
+      var after = o.date >= t0;
+      netLines(o).forEach(function (l) {
+        var q = prod(l.pid); if (!q || (q.cat || "") !== (p.cat || "")) return;
+        var pr = l.qty * (l.price - lineCost(l));
+        if (q.id === p.id) { if (after) fa += pr; else fb += pr; return; }
+        var M = after ? A : B; M[q.id] = (M[q.id] || 0) + pr;
+      });
+    });
+    var oa = 0, ob = 0, ids = {}; Object.keys(A).forEach(function (k) { ids[k] = 1; oa += A[k]; }); Object.keys(B).forEach(function (k) { ids[k] = 1; ob += B[k]; });
+    var rows = Object.keys(ids).map(function (k) { return {p: prod(+k), a: A[k] || 0, b: B[k] || 0}; }).filter(function (r) { return r.p; }).sort(function (x, y) { return (x.a - x.b) - (y.a - y.b); });
+    return {p: p, fa: fa, fb: fb, oa: oa, ob: ob, rows: rows, tot: (fa + oa) - (fb + ob)};
+  }
+  function cnhSheet(pid) {
+    var ps = S.products.filter(function (p) { return !p.ex; }).sort(function (a, b) { return a.name.localeCompare(b.name); });
+    pid = pid || (ps[0] && ps[0].id) || 0;
+    openSheet("Category effect",
+      '<p class="hint" style="margin:0 0 12px">' + esc(T("Shows whether a new item or a promotion really grew the profit of its category, or only took sales from the other items next to it. It compares the last period with the period before it.")) + '</p>' +
+      '<div class="two"><label>' + esc(T("Item or promotion item")) + '<select id="cn-p">' + ps.map(function (p) { return '<option value="' + p.id + '"' + (p.id === pid ? " selected" : "") + '>' + esc(p.name) + '</option>'; }).join("") + '</select></label>' +
+      '<label>' + esc(T("Period")) + '<select id="cn-d">' + [14, 30, 60].map(function (n) { return '<option value="' + n + '"' + (CNH.d === n ? " selected" : "") + '>' + esc(n + " " + T("days")) + '</option>'; }).join("") + '</select></label></div><div id="cn-r"></div>',
+      function (root) {
+        function draw() {
+          var R = cnhCalc(+$("#cn-p", root).value, CNH.d), el = $("#cn-r", root);
+          if (!R) { el.innerHTML = '<div class="empty">' + esc(T("No items yet.")) + '</div>'; return; }
+          var dl = R.fa - R.fb, od = R.oa - R.ob, v;
+          if (!R.rows.length && R.fb === 0 && R.fa === 0) v = T("No sales of this item or its category in these periods.");
+          else if (dl > 0 && od < 0 && -od >= dl * 0.5) v = T("Mostly took sales from the other items. The category did not grow much.");
+          else if (dl > 0 && R.tot > 0) v = T("Grew the category: the other items held up.");
+          else if (R.tot < 0) v = T("The category earned less than before.");
+          else v = T("No clear effect yet.");
+          var line = function (n, a, b) { var d = a - b; return '<div class="item"><div class="main"><div class="name">' + esc(n) + '</div><div class="sub">' + esc(T("Before") + " " + money(r2(b)) + " · " + T("Now") + " " + money(r2(a))) + '</div></div><b class="mono' + (d < 0 ? " neg" : "") + '">' + esc((d > 0 ? "+" : "") + money(r2(d))) + '</b></div>'; };
+          el.innerHTML = '<div class="hero" style="margin:10px 0"><div class="label">' + esc(T("Category profit change")) + '</div><div class="num' + (R.tot < 0 ? " neg" : "") + '">' + esc((R.tot > 0 ? "+" : "") + money(r2(R.tot))) + '</div></div><p style="margin:0 0 10px;font-weight:600">' + esc(v) + '</p>' +
+            '<div class="list">' + line(R.p.name, R.fa, R.fb) + line(T("Other items in the category"), R.oa, R.ob) + '</div>' +
+            (R.rows.length ? '<div class="label" style="margin:14px 0 6px">' + esc(T("Other items, biggest drop first")) + '</div><div class="list">' + R.rows.slice(0, 8).map(function (x) { return line(x.p.name, x.a, x.b); }).join("") + '</div>' : '') +
+            '<p class="hint" style="margin-top:10px">' + esc(T("Profit here is selling price minus cost, before sale discounts.")) + '</p>';
+        }
+        $("#cn-p", root).onchange = draw; $("#cn-d", root).onchange = function () { CNH.d = +this.value; draw(); }; draw();
+      });
+  }
+  function rstSheet() {
+    var L = S.rst.slice().sort(function (a, b) { return (a.done - b.done) || (a.date - b.date); }), now = Date.now();
+    openSheet("Reset calendar",
+      '<p class="hint" style="margin:0 0 12px">' + esc(T("Plan a shelf or display change weeks ahead. Write what must be pulled and what to prepare, and share the list with your team.")) + '</p>' +
+      '<div class="list">' + (L.length ? L.map(function (r) {
+        var dd = Math.ceil((r.date - now) / 864e5), tag = r.done ? T("Done") : dd < 0 ? T("Late") + " " + (-dd) + " " + T("days") : dd === 0 ? T("Today") : dd + " " + T("days");
+        return '<div class="item" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><b>' + esc(r.name) + '</b><span class="mono' + (!r.done && dd < 0 ? " neg" : "") + '">' + esc(tag) + '</span></div><div class="sub">' + esc(dateTxt(r.date)) + (r.pull ? " · " + esc(T("Pull") + ": " + r.pull) : "") + (r.note ? " · " + esc(r.note) : "") + '</div>' +
+          '<div class="row" style="margin-top:6px"><button type="button" class="btn sm ghost" data-rd="' + r.id + '">' + esc(r.done ? T("Undo") : T("Done")) + '</button><button type="button" class="btn sm ghost" data-rs="' + r.id + '">' + esc(T("Share")) + '</button><button type="button" class="btn sm ghost" data-rx="' + r.id + '">' + esc(T("Delete")) + '</button></div></div>';
+      }).join("") : '<div class="empty">' + esc(T("None yet.")) + '</div>') + '</div>' +
+      '<div class="label" style="margin:14px 0 6px">' + esc(T("New reset")) + '</div>' +
+      '<label>' + esc(T("What changes")) + '<input id="rs-n" maxlength="50" autocomplete="off" placeholder="' + esc(T("Back to school display")) + '"></label><label>' + esc(T("Date")) + '<input id="rs-d" type="date"></label>' +
+      '<label>' + esc(T("Items to pull (optional)")) + '<input id="rs-p" maxlength="120" autocomplete="off"></label><label>' + esc(T("Notes (optional)")) + '<input id="rs-t" maxlength="120" autocomplete="off" placeholder="' + esc(T("Print new shelf tags")) + '"></label><div class="err" id="err"></div><button type="button" class="btn block" id="rs-add">' + esc(T("Add")) + '</button>',
+      function (root) {
+        var get = function (b, a) { var id = +b.getAttribute(a); return S.rst.filter(function (x) { return x.id === id; })[0]; };
+        root.querySelectorAll("[data-rd]").forEach(function (b) { b.onclick = function () { var r = get(b, "data-rd"); if (r) { r.done = r.done ? 0 : 1; save(); rstSheet(); } }; });
+        root.querySelectorAll("[data-rx]").forEach(function (b) { b.onclick = function () { var r = get(b, "data-rx"); if (r && confirm(T("Delete this?"))) { S.rst = S.rst.filter(function (x) { return x !== r; }); save(); rstSheet(); } }; });
+        root.querySelectorAll("[data-rs]").forEach(function (b) { b.onclick = function () { var r = get(b, "data-rs"); if (r) openWA(waLink("", [S.biz + ": " + T("Reset") + " - " + r.name, T("Date") + ": " + dateTxt(r.date), r.pull ? T("Pull") + ": " + r.pull : "", r.note ? T("Notes") + ": " + r.note : ""].filter(Boolean).join("\n"))); }; });
+        $("#rs-add", root).onclick = function () {
+          var n = $("#rs-n", root).value.trim(), dv = $("#rs-d", root).value;
+          if (!n) { $("#err", root).textContent = T("Enter what changes."); return; } if (!dv) { $("#err", root).textContent = T("Choose a date."); return; }
+          S.rst.push({id: nid(), name: n.slice(0, 50), date: new Date(dv + "T09:00:00").getTime(), pull: $("#rs-p", root).value.trim().slice(0, 120), note: $("#rs-t", root).value.trim().slice(0, 120), done: 0}); save(); toast("Saved"); rstSheet();
+        };
+      });
+  }
+  var LAB = {wd: new Date().getDay()};
+  function labData() {
+    var since = Date.now() - 28 * 864e5, M = [], cnt = [0, 0, 0, 0, 0, 0, 0], i, j;
+    for (i = 0; i < 7; i++) { M.push([]); for (j = 0; j < 24; j++) M[i].push(0); }
+    for (i = 0; i < 28; i++) cnt[new Date(Date.now() - i * 864e5).getDay()]++;
+    S.orders.forEach(function (o) {
+      if (o.status !== "completed" || o.kind !== "sale" || o.date < since || o.dateSet === false) return;
+      var d = new Date(o.date); if (d.getHours() === 12 && d.getMinutes() === 0) return;
+      M[d.getDay()][d.getHours()] += netLines(o).reduce(function (t, l) { return t + l.qty; }, 0);
+    });
+    return M.map(function (row, w) { return row.map(function (v) { return cnt[w] ? v / cnt[w] : 0; }); });
+  }
+  function labSheet() {
+    var ipm = S.lph > 0 ? S.lph : 40, mn = S.lmn > 0 ? Math.round(S.lmn) : 1, wg = S.lwg > 0 ? S.lwg : 0, M = labData(), dn = [T("Sunday"), T("Monday"), T("Tuesday"), T("Wednesday"), T("Thursday"), T("Friday"), T("Saturday")];
+    openSheet("Staff hours and breaks",
+      '<p class="hint" style="margin:0 0 12px">' + esc(T("From the last 4 weeks of sales, this shows how many staff you need each hour and the quietest hours for staff breaks. These are suggestions to plan with.")) + '</p>' +
+      '<label>' + esc(T("Day")) + '<select id="lb-d">' + dn.map(function (n, i) { return '<option value="' + i + '"' + (i === LAB.wd ? " selected" : "") + '>' + esc(n) + '</option>'; }).join("") + '</select></label>' +
+      '<div class="two"><label>' + esc(T("Items one person handles per hour")) + '<input id="lb-i" inputmode="decimal" maxlength="5" value="' + ipm + '"></label><label>' + esc(T("Fewest staff while open")) + '<input id="lb-m" inputmode="numeric" maxlength="2" value="' + mn + '"></label></div>' +
+      '<label>' + esc(T("Pay per staff hour (optional)")) + '<input id="lb-w" inputmode="decimal" maxlength="9" value="' + esc(wg || "") + '"></label><div id="lb-r"></div>',
+      function (root) {
+        function draw() {
+          var w = +$("#lb-d", root).value, row = M[w], a = num($("#lb-i", root).value), m = Math.max(1, Math.round(num($("#lb-m", root).value)) || 1), pay = num($("#lb-w", root).value) || 0, open = [], i;
+          if (!(a > 0)) a = 40;
+          for (i = 0; i < 24; i++) if (row[i] > 0) open.push(i);
+          if (!open.length) { $("#lb-r", root).innerHTML = '<div class="empty">' + esc(T("No sales with a time on this weekday yet.")) + '</div>'; return; }
+          var lo = open[0], hi = open[open.length - 1], hrs = [], tot = 0;
+          for (i = lo; i <= hi; i++) { var need = Math.max(m, Math.ceil(row[i] / a - 1e-9)); hrs.push({h: i, q: row[i], n: need}); tot += need; }
+          var mid = hrs.filter(function (x) { return x.h > lo && x.h < hi && x.q > 0; }).sort(function (x, y) { return x.q - y.q; }).slice(0, 3).sort(function (x, y) { return x.h - y.h; }), mx = Math.max.apply(null, hrs.map(function (x) { return x.q; })) || 1, pad = function (h) { return (h < 10 ? "0" : "") + h + ":00"; };
+          $("#lb-r", root).innerHTML = '<div class="hero" style="margin:10px 0"><div class="label">' + esc(T("Staff hours needed")) + '</div><div class="num">' + tot + (pay > 0 ? ' · ' + esc(money(r2(tot * pay))) : '') + '</div></div>' +
+            '<div class="label" style="margin:8px 0 6px">' + esc(T("Best hours for breaks")) + '</div><p style="margin:0 0 10px;font-weight:600">' + (mid.length ? mid.map(function (x) { return esc(pad(x.h) + "-" + pad(x.h + 1)); }).join(" · ") : esc(T("Not enough busy hours to suggest."))) + '</p>' +
+            '<div class="list">' + hrs.map(function (x) { return '<div class="item"><div class="main"><div class="name">' + esc(pad(x.h)) + '</div><div style="height:6px;border-radius:3px;background:var(--line);margin-top:4px"><div style="height:6px;border-radius:3px;background:var(--accent,#0f4c4a);width:' + Math.round(x.q / mx * 100) + '%"></div></div></div><div class="sub" style="min-width:90px;text-align:right">' + esc(Math.round(x.q * 10) / 10 + " " + T("items")) + '</div><b class="mono">' + x.n + '</b></div>'; }).join("") + '</div>';
+        }
+        var sv = function () { var a = num($("#lb-i", root).value), m = Math.round(num($("#lb-m", root).value)), w = num($("#lb-w", root).value); if (a > 0) S.lph = Math.round(a * 100) / 100; if (m > 0) S.lmn = m; if (w > 0) S.lwg = Math.round(w * 100) / 100; else delete S.lwg; save(); draw(); };
+        $("#lb-d", root).onchange = function () { LAB.wd = +this.value; draw(); };
+        ["#lb-i", "#lb-m", "#lb-w"].forEach(function (k) { $(k, root).onchange = sv; }); draw();
+      });
+  }
+  function ivcSheet(oid) {
+    var P = S.orders.filter(function (o) { return o.kind === "purchase" && o.status !== "cancelled" && allLines(o).some(function (l) { return l.pid; }); }).sort(function (a, b) { return b.date - a.date; }).slice(0, 25);
+    var o = P.filter(function (x) { return x.id === oid; })[0] || P[0];
+    if (!o) { openSheet("Supplier invoice check", '<div class="empty">' + esc(T("No purchases yet.")) + '</div>'); return; }
+    var L = allLines(o).filter(function (l) { return l.pid; });
+    openSheet("Supplier invoice check",
+      '<p class="hint" style="margin:0 0 12px">' + esc(T("Match what you ordered, what really arrived and what the supplier charged. Change the numbers to what the invoice and the delivery show. Differences are worked out for you.")) + '</p>' +
+      '<label>' + esc(T("Purchase")) + '<select id="iv-o">' + P.map(function (x) { return '<option value="' + x.id + '"' + (x.id === o.id ? " selected" : "") + '>#' + esc(orderNo(x) + " · " + (x.party || T("No name")) + " · " + dateTxt(x.date)) + '</option>'; }).join("") + '</select></label>' +
+      '<div class="list">' + L.map(function (l, i) { var p = prod(l.pid); return '<div class="item" style="display:block"><b>' + esc(p ? p.name : "?") + '</b><div class="sub">' + esc(T("Ordered") + " " + l.qty + " × " + money(l.price)) + '</div>' +
+        '<div class="three" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px"><label style="margin:0"><span class="sub">' + esc(T("Received")) + '</span><input data-ir="' + i + '" inputmode="decimal" value="' + l.qty + '"></label><label style="margin:0"><span class="sub">' + esc(T("Invoiced qty")) + '</span><input data-iq="' + i + '" inputmode="decimal" value="' + l.qty + '"></label><label style="margin:0"><span class="sub">' + esc(T("Invoice price")) + '</span><input data-ip="' + i + '" inputmode="decimal" value="' + l.price + '"></label></div></div>'; }).join("") + '</div><div id="iv-r"></div>',
+      function (root) {
+        var out = [];
+        function draw() {
+          var tot = 0, bad = []; out = [];
+          L.forEach(function (l, i) {
+            var rc = num($('[data-ir="' + i + '"]', root).value), iq = num($('[data-iq="' + i + '"]', root).value), ip = num($('[data-ip="' + i + '"]', root).value); if (isNaN(rc) || isNaN(iq) || isNaN(ip)) return;
+            var fair = rc * l.price, inv = iq * ip, d = r2(inv - fair), p = prod(l.pid), nm = p ? p.name : "?", why = [];
+            if (rc < l.qty) why.push(T("short by") + " " + r2(l.qty - rc));
+            if (iq > rc) why.push(T("invoiced for more than received") + " (" + r2(iq - rc) + ")");
+            if (ip > l.price) why.push(T("price up from") + " " + money(l.price) + " " + T("to") + " " + money(ip));
+            if (Math.abs(d) > 0.004) { tot += d; bad.push({nm: nm, d: d, why: why.join(", ")}); out.push(nm + ": " + (d > 0 ? "+" : "") + money(d) + (why.length ? " (" + why.join(", ") + ")" : "")); }
+          });
+          $("#iv-r", root).innerHTML = '<div class="hero" style="margin:12px 0"><div class="label">' + esc(T("Difference to ask the supplier about")) + '</div><div class="num' + (tot > 0 ? " neg" : "") + '">' + esc((tot > 0 ? "+" : "") + money(r2(tot))) + '</div></div>' +
+            (bad.length ? '<div class="list">' + bad.map(function (x) { return '<div class="item"><div class="main"><div class="name">' + esc(x.nm) + '</div><div class="sub">' + esc(x.why) + '</div></div><b class="mono' + (x.d > 0 ? " neg" : "") + '">' + esc((x.d > 0 ? "+" : "") + money(x.d)) + '</b></div>'; }).join("") + '</div><button type="button" class="btn block" id="iv-w" style="margin-top:10px">' + esc(T("Message the supplier")) + '</button>' : '<div class="sub" style="color:var(--ok)">' + esc(T("The invoice matches the order and the delivery.")) + '</div>');
+          var w = $("#iv-w", root); if (w) w.onclick = function () { var ct = findContact(o.party || "", "purchase"); openWA(waLink(ct ? ct.phone : "", [T("Hello") + " " + (o.party || "") + ",", S.biz + ": " + T("about your invoice for order") + " #" + orderNo(o)].concat(out, [T("Please check and send a corrected invoice or credit note."), T("Thank you.")]).join("\n"))); };
+        }
+        root.querySelectorAll("input").forEach(function (i) { i.oninput = draw; }); $("#iv-o", root).onchange = function () { ivcSheet(+this.value); }; draw();
+      });
+  }
+  function vtsSheet() {
+    var L = S.vts.slice().sort(function (a, b) { return b.date - a.date; });
+    openSheet("Customer votes",
+      '<p class="hint" style="margin:0 0 12px">' + esc(T("Ask customers what you should stock next. Share the question on WhatsApp, then tap + each time a customer replies with a choice.")) + '</p>' +
+      '<div class="list">' + (L.length ? L.map(function (v) {
+        var t = v.opts.reduce(function (s, o) { return s + o.n; }, 0) || 1;
+        return '<div class="item" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><b>' + esc(v.title) + '</b><span class="sub">' + esc(dateTxt(v.date)) + '</span></div>' +
+          v.opts.map(function (o, i) { return '<div style="display:flex;align-items:center;gap:8px;margin-top:6px"><div style="flex:1"><div>' + esc(o.t) + ' <span class="mono">' + o.n + '</span></div><div style="height:6px;border-radius:3px;background:var(--line)"><div style="height:6px;border-radius:3px;background:var(--accent,#0f4c4a);width:' + Math.round(o.n / t * 100) + '%"></div></div></div><button type="button" class="btn sm ghost" data-vp="' + v.id + ':' + i + '">+1</button></div>'; }).join("") +
+          '<div class="row" style="margin-top:8px"><button type="button" class="btn sm ghost" data-vs="' + v.id + '">' + esc(T("Share")) + '</button><button type="button" class="btn sm ghost" data-vx="' + v.id + '">' + esc(T("Delete")) + '</button></div></div>';
+      }).join("") : '<div class="empty">' + esc(T("None yet.")) + '</div>') + '</div>' +
+      '<div class="label" style="margin:14px 0 6px">' + esc(T("New vote")) + '</div>' +
+      '<label>' + esc(T("Question")) + '<input id="vo-t" maxlength="80" autocomplete="off" placeholder="' + esc(T("Which should we stock next month?")) + '"></label>' +
+      '<label>' + esc(T("Choices, one per line (2 to 6)")) + '<textarea id="vo-o" rows="4" maxlength="300"></textarea></label><div class="err" id="err"></div><button type="button" class="btn block" id="vo-add">' + esc(T("Add")) + '</button>',
+      function (root) {
+        var find = function (id) { return S.vts.filter(function (x) { return x.id === +id; })[0]; };
+        root.querySelectorAll("[data-vp]").forEach(function (b) { b.onclick = function () { var q = b.dataset.vp.split(":"), v = find(q[0]); if (v && v.opts[+q[1]]) { v.opts[+q[1]].n++; save(); vtsSheet(); } }; });
+        root.querySelectorAll("[data-vx]").forEach(function (b) { b.onclick = function () { var v = find(b.dataset.vx); if (v && confirm(T("Delete this?"))) { S.vts = S.vts.filter(function (x) { return x !== v; }); save(); vtsSheet(); } }; });
+        root.querySelectorAll("[data-vs]").forEach(function (b) { b.onclick = function () { var v = find(b.dataset.vs); if (v) openWA(waLink("", [S.biz + ": " + v.title].concat(v.opts.map(function (o, i) { return (i + 1) + ". " + o.t; }), [T("Reply with the number of your choice. Thank you!")]).join("\n"))); }; });
+        $("#vo-add", root).onclick = function () {
+          var t = $("#vo-t", root).value.trim(), o = $("#vo-o", root).value.split(/\n/).map(function (x) { return x.trim().slice(0, 40); }).filter(Boolean).slice(0, 6);
+          if (!t) { $("#err", root).textContent = T("Enter the question."); return; } if (o.length < 2) { $("#err", root).textContent = T("Enter at least 2 choices."); return; }
+          S.vts.push({id: nid(), title: t.slice(0, 80), date: Date.now(), opts: o.map(function (x) { return {t: x, n: 0}; })}); save(); toast("Saved"); vtsSheet();
+        };
+      });
+  }
+  /* ---------- v3.26: yield, prep sheet, delivery slots, price watch, morning briefing, branch ranking, inspections, standing orders ---------- */
+  function wdName(i) { return [T("Sunday"), T("Monday"), T("Tuesday"), T("Wednesday"), T("Thursday"), T("Friday"), T("Saturday")][i]; }
+  function yldSheet() {
+    var L = S.yld.slice().sort(function (a, b) { return b.date - a.date; }), avg = {}, names = [];
+    S.yld.forEach(function (r) { var a = avg[r.name] = avg[r.name] || {i: 0, o: 0, n: 0}; a.i += r.inQ; a.o += r.outQ; a.n++; if (names.indexOf(r.name) < 0) names.push(r.name); });
+    var pct = function (r) { return r.inQ > 0 ? r.outQ / r.inQ * 100 : 0; };
+    openSheet("Yield tracker",
+      '<p class="hint" style="margin:0 0 12px">' + esc(T("For butcher, deli and bakery items: write what went in (raw weight or flour) and what came out (finished weight). A falling yield means trimming waste, over-portioning or a scale that has drifted.")) + '</p>' +
+      '<div class="list">' + (names.length ? names.map(function (n) { var a = avg[n]; return '<div class="item"><div class="main"><div class="name">' + esc(n) + '</div><div class="sub">' + a.n + " " + esc(T("batches")) + '</div></div><b class="mono">' + (a.i > 0 ? Math.round(a.o / a.i * 1000) / 10 : 0) + '%</b></div>'; }).join("") : '<div class="empty">' + esc(T("None yet.")) + '</div>') + '</div>' +
+      (L.length ? '<div class="label" style="margin:14px 0 6px">' + esc(T("Recent batches")) + '</div><div class="list">' + L.slice(0, 12).map(function (r) {
+        var a = avg[r.name], u = a.i > 0 ? a.o / a.i * 100 : 0, y = pct(r), low = a.n > 2 && y < u - 5;
+        return '<div class="item"><div class="main"><div class="name">' + esc(r.name) + '</div><div class="sub">' + esc(dateTxt(r.date) + " · " + r.inQ + " → " + r.outQ + " " + r.unit + (r.note ? " · " + r.note : "") + (low ? " · " + T("below the usual yield") : "")) + '</div></div><b class="mono' + (low ? " neg" : "") + '">' + Math.round(y * 10) / 10 + '%</b><button type="button" class="btn sm ghost" data-yx="' + r.id + '">×</button></div>'; }).join("") + '</div>' : '') +
+      '<div class="label" style="margin:14px 0 6px">' + esc(T("New batch")) + '</div>' +
+      '<label>' + esc(T("Item")) + '<input id="yl-n" maxlength="40" list="yl-l" autocomplete="off" placeholder="' + esc(T("Beef, whole carcass")) + '"></label><datalist id="yl-l">' + names.map(function (n) { return '<option value="' + esc(n) + '">'; }).join("") + '</datalist>' +
+      '<div class="two"><label>' + esc(T("Went in")) + '<input id="yl-i" inputmode="decimal" maxlength="9"></label><label>' + esc(T("Came out")) + '<input id="yl-o" inputmode="decimal" maxlength="9"></label></div>' +
+      '<div class="two"><label>' + esc(T("Unit")) + '<input id="yl-u" maxlength="6" value="kg"></label><label>' + esc(T("Note (optional)")) + '<input id="yl-t" maxlength="40" autocomplete="off"></label></div><div class="err" id="err"></div><button type="button" class="btn block" id="yl-add">' + esc(T("Add")) + '</button>',
+      function (root) {
+        root.querySelectorAll("[data-yx]").forEach(function (b) { b.onclick = function () { S.yld = S.yld.filter(function (r) { return r.id !== +b.dataset.yx; }); save(); yldSheet(); }; });
+        $("#yl-add", root).onclick = function () {
+          var n = $("#yl-n", root).value.trim(), a = num($("#yl-i", root).value), o = num($("#yl-o", root).value);
+          if (!n) { $("#err", root).textContent = T("Enter the item."); return; } if (!(a > 0) || !(o >= 0) || o > a * 1.5) { $("#err", root).textContent = T("Enter what went in and what came out."); return; }
+          S.yld.push({id: nid(), date: Date.now(), name: n.slice(0, 40), inQ: a, outQ: o, unit: ($("#yl-u", root).value.trim() || "kg").slice(0, 6), note: $("#yl-t", root).value.trim().slice(0, 40)}); save(); toast("Saved"); yldSheet();
+        };
+      });
+  }
+  function prpCalc(p) {
+    var now = Date.now(), tw = (new Date().getDay() + 1) % 7, sold = 0, n = 0, i;
+    var days = {}; for (i = 1; i <= 28; i++) { var d = new Date(now - i * 864e5); if (d.getDay() === tw && n < 4) { days[ymd(d.getTime())] = 1; n++; } }
+    var since = now - 28 * 864e5, tot28 = 0, waste = 0;
+    S.orders.forEach(function (o) {
+      if (o.kind !== "sale" || o.status !== "completed" || o.date < since) return;
+      netLines(o).forEach(function (l) { if (l.pid !== p.id) return; tot28 += l.qty; if (days[ymd(o.date)]) sold += l.qty; });
+    });
+    S.moves.forEach(function (m) { if (m.pid === p.id && m.d < 0 && m.date >= since && /^(Damaged|Lost|Expired)/.test(m.reason)) waste += -m.d; });
+    var avg = n ? sold / n : 0, rate = tot28 + waste > 0 ? waste / (tot28 + waste) : 0, wd = waste / 28, prep;
+    if (rate > 0.15) prep = Math.max(0, avg - wd * 0.5); else if (rate >= 0.05) prep = avg; else prep = avg * 1.05;
+    return {avg: avg, rate: rate, prep: Math.ceil(prep - 1e-9), n: n};
+  }
+  function prpSheet() {
+    var ps = S.products.filter(function (p) { return !p.ex; }).sort(function (a, b) { return a.name.localeCompare(b.name); }), sel = S.prp || [], tw = (new Date().getDay() + 1) % 7;
+    openSheet("Prep sheet",
+      '<p class="hint" style="margin:0 0 12px">' + esc(T("For items you make or cut fresh each day. Pick them once. The app suggests how much to prepare tomorrow from what sold on the same weekday in the last 4 weeks, and cuts back when too much was thrown away.")) + '</p>' +
+      '<div class="label" style="margin:0 0 6px">' + esc(T("Tomorrow is") + " " + wdName(tw)) + '</div><div id="pp-r"></div>' +
+      '<details style="margin-top:12px"' + (sel.length ? '' : ' open') + '><summary class="label">' + esc(T("Choose the items")) + '</summary><div class="list" style="margin-top:8px">' + ps.map(function (p) { return '<label class="item" style="display:flex;gap:10px;align-items:center"><input type="checkbox" data-pp="' + p.id + '"' + (sel.indexOf(p.id) >= 0 ? " checked" : "") + '><div class="main">' + esc(p.name) + '</div></label>'; }).join("") + '</div></details>',
+      function (root) {
+        function draw() {
+          var L = (S.prp || []).map(prod).filter(Boolean), txt = [];
+          $("#pp-r", root).innerHTML = L.length ? '<div class="list">' + L.map(function (p) { var c = prpCalc(p); txt.push(p.name + ": " + c.prep); return '<div class="item"><div class="main"><div class="name">' + esc(p.name) + '</div><div class="sub">' + esc(T("Usually sold") + " " + Math.round(c.avg * 10) / 10 + " · " + T("Thrown away") + " " + Math.round(c.rate * 100) + "%") + '</div></div><b class="mono">' + c.prep + '</b></div>'; }).join("") + '</div><div class="row" style="margin-top:10px"><button type="button" class="btn" id="pp-w">' + esc(T("Share on WhatsApp")) + '</button></div>' : '<div class="empty">' + esc(T("Choose the items below.")) + '</div>';
+          var w = $("#pp-w", root); if (w) w.onclick = function () { openWA(waLink("", S.biz + ": " + T("Prep for") + " " + wdName(tw) + "\n" + txt.join("\n"))); };
+        }
+        root.querySelectorAll("[data-pp]").forEach(function (c) { c.onchange = function () { S.prp = Array.prototype.map.call(root.querySelectorAll("[data-pp]:checked"), function (x) { return +x.dataset.pp; }); save(); draw(); }; });
+        draw();
+      });
+  }
+  function dckSheet(oid) {
+    var now = Date.now(), L = S.dck.filter(function (x) { return !x.done || x.date > now - 864e5; }).sort(function (a, b) { return a.date - b.date; });
+    var P = S.orders.filter(function (o) { return o.kind === "purchase" && o.status !== "cancelled" && allLines(o).some(function (l) { return l.pid; }); }).sort(function (a, b) { return b.date - a.date; }).slice(0, 15);
+    var po = P.filter(function (x) { return x.id === oid; })[0] || P[0], hot = po ? allLines(po).filter(function (l) { var p = l.pid && prod(l.pid); return p && p.qty <= Math.max(0, p.min || 0); }) : [];
+    openSheet("Delivery slots",
+      '<p class="hint" style="margin:0 0 12px">' + esc(T("Give each supplier a time to deliver so trucks do not queue at your door. The app warns when two deliveries are close together.")) + '</p>' +
+      '<div class="list">' + (L.length ? L.map(function (x) {
+        var clash = S.dck.some(function (y) { return y !== x && !y.done && !x.done && Math.abs(y.date - x.date) < 30 * 6e4; });
+        return '<div class="item"><div class="main"><div class="name">' + esc(x.sup) + '</div><div class="sub">' + esc(new Date(x.date).toLocaleString(LOC(), {weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"}) + (x.note ? " · " + x.note : "") + (clash ? " · " + T("Another delivery is close to this time") : "")) + '</div></div>' +
+          '<button type="button" class="btn sm ghost" data-dd="' + x.id + '">' + esc(x.done ? T("Undo") : T("Arrived")) + '</button><button type="button" class="btn sm ghost" data-dm="' + x.id + '">' + esc(T("Tell supplier")) + '</button><button type="button" class="btn sm ghost" data-dx="' + x.id + '">×</button></div>';
+      }).join("") : '<div class="empty">' + esc(T("None yet.")) + '</div>') + '</div>' +
+      '<div class="label" style="margin:14px 0 6px">' + esc(T("New slot")) + '</div>' +
+      '<label>' + esc(T("Supplier")) + '<input id="dk-s" maxlength="40" autocomplete="off"></label><label>' + esc(T("Date and time")) + '<input id="dk-d" type="datetime-local"></label><label>' + esc(T("Note (optional)")) + '<input id="dk-n" maxlength="60" autocomplete="off"></label><div class="err" id="err"></div><button type="button" class="btn block" id="dk-add">' + esc(T("Add")) + '</button>' +
+      (P.length ? '<div class="label" style="margin:18px 0 6px">' + esc(T("Straight to the shelf")) + '</div><p class="hint" style="margin:0 0 8px">' + esc(T("When a delivery arrives, items already out of stock or low go straight to the shelf instead of the back room.")) + '</p>' +
+        '<label>' + esc(T("Purchase")) + '<select id="dk-o">' + P.map(function (x) { return '<option value="' + x.id + '"' + (po && x.id === po.id ? " selected" : "") + '>#' + esc(orderNo(x) + " · " + (x.party || T("No name")) + " · " + dateTxt(x.date)) + '</option>'; }).join("") + '</select></label>' +
+        '<div class="list">' + (hot.length ? hot.map(function (l) { var p = prod(l.pid); return '<div class="item"><div class="main"><div class="name">' + esc(p.name) + '</div><div class="sub">' + esc(T("Now in stock") + " " + p.qty) + '</div></div><b class="mono">' + l.qty + '</b></div>'; }).join("") : '<div class="empty">' + esc(T("Nothing here is out of stock.")) + '</div>') + '</div>' : ''),
+      function (root) {
+        var find = function (id) { return S.dck.filter(function (x) { return x.id === +id; })[0]; };
+        root.querySelectorAll("[data-dd]").forEach(function (b) { b.onclick = function () { var x = find(b.dataset.dd); if (x) { x.done = x.done ? 0 : 1; save(); dckSheet(po && po.id); } }; });
+        root.querySelectorAll("[data-dx]").forEach(function (b) { b.onclick = function () { S.dck = S.dck.filter(function (x) { return x.id !== +b.dataset.dx; }); save(); dckSheet(po && po.id); }; });
+        root.querySelectorAll("[data-dm]").forEach(function (b) { b.onclick = function () { var x = find(b.dataset.dm); if (!x) return; var ct = findContact(x.sup, "purchase"); openWA(waLink(ct ? ct.phone : "", T("Hello") + " " + x.sup + ", " + S.biz + ": " + T("please deliver on") + " " + new Date(x.date).toLocaleString(LOC(), {weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit"}) + ". " + T("Thank you."))); }; });
+        $("#dk-add", root).onclick = function () {
+          var s = $("#dk-s", root).value.trim(), d = $("#dk-d", root).value;
+          if (!s) { $("#err", root).textContent = T("Enter the supplier."); return; } if (!d) { $("#err", root).textContent = T("Choose a date."); return; }
+          S.dck.push({id: nid(), sup: s.slice(0, 40), date: new Date(d).getTime(), note: $("#dk-n", root).value.trim().slice(0, 60), done: 0}); save(); toast("Saved"); dckSheet(po && po.id);
+        };
+        var o = $("#dk-o", root); if (o) o.onchange = function () { dckSheet(+this.value); };
+      });
+  }
+  function pwtSheet() {
+    var since = Date.now() - 90 * 864e5, u = {}, cp = {};
+    S.cpr.forEach(function (r) { cp[r.pid] = r; });
+    S.orders.forEach(function (o) { if (o.kind !== "sale" || o.status !== "completed" || o.date < since) return; netLines(o).forEach(function (l) { if (l.pid) u[l.pid] = (u[l.pid] || 0) + l.qty; }); });
+    var L = Object.keys(u).map(function (k) { return {p: prod(+k), n: u[k]}; }).filter(function (x) { return x.p && !x.p.ex && x.p.price > 0; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 30);
+    openSheet("Price watch",
+      '<p class="hint" style="margin:0 0 12px">' + esc(T("Your 30 most bought items are the ones customers use to judge your prices. Write what a nearby shop charges. You see where you are dearer, and can match the price in one tap.")) + '</p>' +
+      '<div class="list">' + (L.length ? L.map(function (x) {
+        var c = cp[x.p.id], gap = c ? (x.p.price - c.price) / c.price * 100 : null;
+        return '<div class="item" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><b>' + esc(x.p.name) + '</b><span class="mono">' + esc(money(x.p.price)) + '</span></div>' +
+          '<div style="display:flex;gap:8px;align-items:center;margin-top:6px"><input data-cp="' + x.p.id + '" inputmode="decimal" maxlength="10" placeholder="' + esc(T("Their price")) + '" value="' + (c ? c.price : "") + '" style="flex:1">' +
+          (gap !== null ? '<span class="mono' + (gap > 0.5 ? " neg" : "") + '" style="min-width:64px;text-align:right">' + (gap > 0 ? "+" : "") + Math.round(gap * 10) / 10 + '%</span>' + (gap > 0.5 ? '<button type="button" class="btn sm ghost" data-cm="' + x.p.id + '">' + esc(T("Match")) + '</button>' : '') : '') + '</div></div>';
+      }).join("") : '<div class="empty">' + esc(T("No sales in the last 90 days yet.")) + '</div>') + '</div>',
+      function (root) {
+        root.querySelectorAll("[data-cp]").forEach(function (i) { i.onchange = function () { var id = +i.dataset.cp, v = num(i.value); S.cpr = S.cpr.filter(function (r) { return r.pid !== id; }); if (v > 0) S.cpr.push({pid: id, price: Math.round(v * 100) / 100, date: Date.now()}); save(); pwtSheet(); }; });
+        root.querySelectorAll("[data-cm]").forEach(function (b) { b.onclick = function () {
+          if (S.pfz) { toast(T("Prices are frozen.")); return; }
+          var p = prod(+b.dataset.cm), r = p && S.cpr.filter(function (x) { return x.pid === p.id; })[0]; if (!r) return;
+          if (p.cost > 0 && r.price < p.cost && !confirm(T("Their price is below your cost. Match anyway?"))) return;
+          logPush("Price matched", p.name + " " + money(p.price) + " > " + money(r.price)); p.price = r.price; save(); render(); toast("Saved"); pwtSheet();
+        }; });
+      });
+  }
+  function mbrItems() {
+    var out = [], now = Date.now(), neg = S.products.filter(function (p) { return !p.ex && p.qty < 0; }), low = S.products.filter(function (p) { return !p.ex && p.qty >= 0 && isLow(p); }), i;
+    if (neg.length) out.push([T("Negative stock"), neg.length + ": " + neg.slice(0, 4).map(function (p) { return p.name; }).join(", ") + (neg.length > 4 ? "…" : ""), "stock"]);
+    if (low.length) out.push([T("Low or out of stock"), low.length + ": " + low.slice(0, 4).map(function (p) { return p.name; }).join(", ") + (low.length > 4 ? "…" : ""), "stock"]);
+    var ex = []; S.products.forEach(function (p) { if (!p.exp || p.ex) return; Object.keys(p.st || {}).forEach(function (k) { var e = kExp(k); if (e && p.st[k] > 0 && new Date(e + "T23:59:59").getTime() - now < 7 * 864e5) ex.push(p.name + " (" + e + ")"); }); });
+    if (ex.length) out.push([T("Batches expiring within 7 days"), ex.length + ": " + ex.slice(0, 3).join(", ") + (ex.length > 3 ? "…" : ""), "expcal"]);
+    var od = S.orders.filter(function (o) { return o.kind === "sale" && o.due && o.due < now && balOf(o) > 0; });
+    if (od.length) out.push([T("Invoices past their due date"), od.length + " · " + money(r2(od.reduce(function (t, o) { return t + balOf(o); }, 0))), "inv"]);
+    var yd = ymd(now - 864e5), rec = cashRec(yd), had = S.orders.some(function (o) { return o.kind === "sale" && o.status === "completed" && ymd(o.date) === yd; });
+    if (had && !(rec && rec.close != null)) out.push([T("Yesterday's cash was not counted and closed"), "", "cash"]);
+    var rs = S.rst.filter(function (r) { return !r.done && r.date - now < 3 * 864e5; }); if (rs.length) out.push([T("Resets due within 3 days"), rs.map(function (r) { return r.name; }).join(", "), "rst"]);
+    var cm = S.cmp.filter(function (r) { return r.due && r.due - now < 14 * 864e5; }); if (cm.length) out.push([T("Inspections due"), cm.map(function (r) { return r.name; }).join(", "), "cmp"]);
+    var sb = S.sub.filter(function (r) { return r.next - now < 864e5; }); if (sb.length) out.push([T("Standing orders due"), sb.map(function (r) { return r.name; }).join(", "), "sub"]);
+    var dk = S.dck.filter(function (x) { return !x.done && ymd(x.date) === ymd(now); }); if (dk.length) out.push([T("Deliveries expected today"), dk.map(function (x) { return x.sup; }).join(", "), "dck"]);
+    return out;
+  }
+  function mbrSheet() {
+    var L = mbrItems();
+    openSheet("Morning briefing",
+      '<p class="hint" style="margin:0 0 12px">' + esc(T("Only what needs your attention before you open. If a line is not here, it is fine.")) + '</p>' +
+      (L.length ? '<div class="list">' + L.map(function (x) { return '<div class="item"' + (x[2] ? ' data-go="' + x[2] + '" style="cursor:pointer"' : '') + '><div class="main"><div class="name">' + esc(x[0]) + '</div>' + (x[1] ? '<div class="sub">' + esc(x[1]) + '</div>' : '') + '</div></div>'; }).join("") + '</div>' : '<div class="hero" style="margin:10px 0"><div class="num">' + esc(T("All clear")) + '</div></div>'),
+      function (root) {
+        root.querySelectorAll("[data-go]").forEach(function (e) { e.onclick = function () { var g = e.dataset.go; if (g === "stock") { closeSheet(); tab = "stock"; lowOnly = true; render(); } else if (g === "expcal") expCalSheet(); else if (g === "rst") rstSheet(); else if (g === "cmp") cmpSheet(); else if (g === "sub") subSheet(); else if (g === "dck") dckSheet(); else if (g === "inv") { closeSheet(); tab = "orders"; ordKind = "sale"; render(); } else { closeSheet(); } }; });
+      });
+  }
+  var BLB = {d: 30};
+  function blbSheet() {
+    var from = Date.now() - BLB.d * 864e5, M = {};
+    S.locs.forEach(function (l) { M[l.id] = {n: 0, rev: 0, cost: 0, credit: 0}; });
+    S.orders.forEach(function (o) {
+      if (o.kind !== "sale" || o.status !== "completed" || o.date < from) return; var m = M[o.loc]; if (!m) return;
+      var c = orderCalc(o); m.n++; m.rev += c.rev; netLines(o).forEach(function (l) { m.cost += l.qty * lineCost(l); }); m.credit += balOf(o);
+    });
+    var R = S.locs.map(function (l) { var m = M[l.id]; return {name: l.name, n: m.n, rev: m.rev, profit: m.rev - m.cost, mg: m.rev > 0 ? (m.rev - m.cost) / m.rev * 100 : 0, ab: m.n ? m.rev / m.n : 0, cr: m.rev > 0 ? m.credit / m.rev * 100 : 0}; }).sort(function (a, b) { return b.profit - a.profit; });
+    openSheet("Branch ranking",
+      '<p class="hint" style="margin:0 0 12px">' + esc(T("Ranks your places (shops, branches, stores) by profit, with margin, basket size and how much was left unpaid.")) + '</p>' +
+      '<label>' + esc(T("Period")) + '<select id="bl-d">' + [7, 30, 90].map(function (n) { return '<option value="' + n + '"' + (BLB.d === n ? " selected" : "") + '>' + n + " " + esc(T("days")) + '</option>'; }).join("") + '</select></label>' +
+      (S.locs.length < 2 ? '<p class="hint">' + esc(T("You have one place. Add another place in Settings to compare.")) + '</p>' : '') +
+      '<div class="list" style="margin-top:10px">' + R.map(function (r, i) { return '<div class="item" style="display:block"><div style="display:flex;justify-content:space-between"><b>' + (i + 1) + '. ' + esc(r.name) + '</b><b class="mono">' + esc(money(r2(r.profit))) + '</b></div><div class="sub">' + esc(T("Sales") + " " + money(r2(r.rev)) + " · " + T("Margin") + " " + Math.round(r.mg * 10) / 10 + "% · " + r.n + " " + T("sales") + " · " + T("Average sale") + " " + money(r2(r.ab)) + " · " + T("Unpaid") + " " + Math.round(r.cr) + "%") + '</div></div>'; }).join("") + '</div>',
+      function (root) { $("#bl-d", root).onchange = function () { BLB.d = +this.value; blbSheet(); }; });
+  }
+  function cmpSheet() {
+    var now = Date.now(), L = S.cmp.slice().sort(function (a, b) { return (a.due || 9e15) - (b.due || 9e15); });
+    openSheet("Inspections and checks",
+      '<p class="hint" style="margin:0 0 12px">' + esc(T("Keep the dates of legal and safety checks: scale verification, fire extinguishers, fridge service, pest control. Mark one done and the next date is set for you.")) + '</p>' +
+      '<div class="list">' + (L.length ? L.map(function (r) {
+        var dd = r.due ? Math.ceil((r.due - now) / 864e5) : null, tag = dd === null ? T("Done") : dd < 0 ? T("Late") + " " + (-dd) + " " + T("days") : dd + " " + T("days");
+        return '<div class="item" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><b>' + esc(r.name) + '</b><span class="mono' + (dd !== null && dd < 0 ? " neg" : "") + '">' + esc(tag) + '</span></div><div class="sub">' + esc((r.due ? T("Due") + " " + dateTxt(r.due) : "") + (r.last ? " · " + T("Last done") + " " + dateTxt(r.last) : "") + (r.every ? " · " + T("every") + " " + r.every + " " + T("days") : "")) + '</div>' +
+          '<div class="row" style="margin-top:6px"><button type="button" class="btn sm ghost" data-cd="' + r.id + '">' + esc(T("Done today")) + '</button><button type="button" class="btn sm ghost" data-cx="' + r.id + '">' + esc(T("Delete")) + '</button></div></div>'; }).join("") : '<div class="empty">' + esc(T("None yet.")) + '</div>') + '</div>' +
+      (L.length ? '' : '<button type="button" class="btn ghost block" id="cm-pre" style="margin-top:10px">' + esc(T("Add the usual checks")) + '</button>') +
+      '<div class="label" style="margin:14px 0 6px">' + esc(T("New check")) + '</div>' +
+      '<label>' + esc(T("What")) + '<input id="cm-n" maxlength="50" autocomplete="off"></label><div class="two"><label>' + esc(T("Next due")) + '<input id="cm-d" type="date"></label><label>' + esc(T("Repeats every (days)")) + '<input id="cm-e" inputmode="numeric" maxlength="4" placeholder="365"></label></div><div class="err" id="err"></div><button type="button" class="btn block" id="cm-add">' + esc(T("Add")) + '</button>',
+      function (root) {
+        var find = function (id) { return S.cmp.filter(function (x) { return x.id === +id; })[0]; };
+        root.querySelectorAll("[data-cd]").forEach(function (b) { b.onclick = function () { var r = find(b.dataset.cd); if (!r) return; r.last = Date.now(); r.due = r.every > 0 ? Date.now() + r.every * 864e5 : 0; save(); toast("Saved"); cmpSheet(); }; });
+        root.querySelectorAll("[data-cx]").forEach(function (b) { b.onclick = function () { if (confirm(T("Delete this?"))) { S.cmp = S.cmp.filter(function (x) { return x.id !== +b.dataset.cx; }); save(); cmpSheet(); } }; });
+        var pre = $("#cm-pre", root); if (pre) pre.onclick = function () { [[T("Scale verification"), 365], [T("Fire extinguishers"), 365], [T("Fridge and freezer service"), 180], [T("Pest control"), 90]].forEach(function (x) { S.cmp.push({id: nid(), name: x[0], every: x[1], due: Date.now() + 30 * 864e5, last: 0}); }); save(); cmpSheet(); };
+        $("#cm-add", root).onclick = function () {
+          var n = $("#cm-n", root).value.trim(), d = $("#cm-d", root).value, e = Math.round(num($("#cm-e", root).value)) || 0;
+          if (!n) { $("#err", root).textContent = T("Enter what to check."); return; } if (!d) { $("#err", root).textContent = T("Choose a date."); return; }
+          S.cmp.push({id: nid(), name: n.slice(0, 50), every: e > 0 && e <= 3650 ? e : 0, due: new Date(d + "T09:00:00").getTime(), last: 0}); save(); toast("Saved"); cmpSheet();
+        };
+      });
+  }
+  function subSheet() {
+    var now = Date.now(), L = S.sub.slice().sort(function (a, b) { return a.next - b.next; });
+    openSheet("Standing orders",
+      '<p class="hint" style="margin:0 0 12px">' + esc(T("For customers who buy the same things every week or month. The app shows who is due, and moves the date on when you mark it delivered.")) + '</p>' +
+      '<div class="list">' + (L.length ? L.map(function (r) {
+        var dd = Math.ceil((r.next - now) / 864e5), tag = dd < 0 ? T("Late") + " " + (-dd) + " " + T("days") : dd === 0 ? T("Today") : dd + " " + T("days");
+        return '<div class="item" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><b>' + esc(r.name) + '</b><span class="mono' + (dd < 0 ? " neg" : "") + '">' + esc(tag) + '</span></div><div class="sub">' + esc(r.items + (r.price > 0 ? " · " + money(r.price) : "") + " · " + T("every") + " " + r.every + " " + T("days")) + '</div>' +
+          '<div class="row" style="margin-top:6px"><button type="button" class="btn sm ghost" data-sd="' + r.id + '">' + esc(T("Delivered")) + '</button><button type="button" class="btn sm ghost" data-sm="' + r.id + '">' + esc(T("Message")) + '</button><button type="button" class="btn sm ghost" data-sx="' + r.id + '">' + esc(T("Delete")) + '</button></div></div>'; }).join("") : '<div class="empty">' + esc(T("None yet.")) + '</div>') + '</div>' +
+      '<div class="label" style="margin:14px 0 6px">' + esc(T("New standing order")) + '</div>' +
+      '<label>' + esc(T("Customer")) + '<input id="sb-n" maxlength="40" autocomplete="off"></label><label>' + esc(T("What they get")) + '<input id="sb-i" maxlength="100" autocomplete="off" placeholder="' + esc(T("Rice 25 kg, oil 5 L")) + '"></label>' +
+      '<div class="two"><label>' + esc(T("Price (optional)")) + '<input id="sb-p" inputmode="decimal" maxlength="10"></label><label>' + esc(T("Every (days)")) + '<input id="sb-e" inputmode="numeric" maxlength="3" value="7"></label></div><label>' + esc(T("First delivery")) + '<input id="sb-d" type="date"></label><div class="err" id="err"></div><button type="button" class="btn block" id="sb-add">' + esc(T("Add")) + '</button>',
+      function (root) {
+        var find = function (id) { return S.sub.filter(function (x) { return x.id === +id; })[0]; };
+        root.querySelectorAll("[data-sd]").forEach(function (b) { b.onclick = function () { var r = find(b.dataset.sd); if (!r) return; r.next = Math.max(r.next, Date.now() - 864e5) + r.every * 864e5; if (r.next < Date.now()) r.next = Date.now() + r.every * 864e5; save(); toast("Saved"); subSheet(); }; });
+        root.querySelectorAll("[data-sx]").forEach(function (b) { b.onclick = function () { if (confirm(T("Delete this?"))) { S.sub = S.sub.filter(function (x) { return x.id !== +b.dataset.sx; }); save(); subSheet(); } }; });
+        root.querySelectorAll("[data-sm]").forEach(function (b) { b.onclick = function () { var r = find(b.dataset.sm); if (!r) return; var ct = findContact(r.name, "sale"); openWA(waLink(ct ? ct.phone : "", T("Hello") + " " + r.name + ", " + S.biz + ": " + T("your regular order is ready") + ": " + r.items + (r.price > 0 ? " (" + money(r.price) + ")" : "") + ". " + T("Thank you."))); }; });
+        $("#sb-add", root).onclick = function () {
+          var n = $("#sb-n", root).value.trim(), it = $("#sb-i", root).value.trim(), e = Math.round(num($("#sb-e", root).value)), d = $("#sb-d", root).value, p = num($("#sb-p", root).value) || 0;
+          if (!n || !it) { $("#err", root).textContent = T("Enter the customer and what they get."); return; } if (!(e >= 1 && e <= 365)) { $("#err", root).textContent = T("Enter every how many days."); return; } if (!d) { $("#err", root).textContent = T("Choose a date."); return; }
+          S.sub.push({id: nid(), name: n.slice(0, 40), items: it.slice(0, 100), price: p > 0 ? Math.round(p * 100) / 100 : 0, every: e, next: new Date(d + "T09:00:00").getTime()}); save(); toast("Saved"); subSheet();
+        };
       });
   }
   function sdSheet() {
@@ -4451,7 +4818,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
     h += expensesBlock(R) + incomeBlock(R);
     var named = R.people.filter(function (x) { return x.name; });
     if (named.length) h += '</section><section class="block"><div class="head"><h2>Sales by person</h2><span class="label">completed sales</span></div><div class="list">' + R.people.map(function (x) { return '<div class="item"><div class="main"><div class="name">' + esc(x.name || T("Not recorded")) + '</div><div class="sub">' + x.n + (x.n === 1 ? " sale" : " sales") + '</div></div><b class="mono">' + esc(money(x.rev)) + '</b></div>'; }).join("") + '</div>';
-    h += '</section><section class="block"><div class="head"><h2>Insights</h2><span class="label">check and plan</span></div><div class="xgrid"><button class="btn ghost sm" data-act="acct">Accountant export</button><button class="btn ghost sm" data-act="mrep">Monthly report</button><button class="btn ghost sm" data-act="rsv">Reserved stock</button><button class="btn ghost sm" data-act="dead">Dead stock</button><button class="btn ghost sm" data-act="aging">Stock aging</button><button class="btn ghost sm" data-act="bi">Business intelligence</button><button class="btn ghost sm" data-act="lost">Lost sales</button><button class="btn ghost sm" data-act="bulk">Send reminders</button><button class="btn ghost sm" data-act="zrep">Z-report</button><button class="btn ghost sm" data-act="sbk">Sales breakdown</button><button class="btn ghost sm" data-act="lwt">Loss watch</button><button class="btn ghost sm" data-act="mdw">Expiry markdowns</button><button class="btn ghost sm" data-act="rcl">Batch recall</button><button class="btn ghost sm" data-act="cns">Consignment owed</button><button class="btn ghost sm" data-act="tsg">Transfer ideas</button><button class="btn ghost sm" data-act="pfz">Price freeze</button><button class="btn ghost sm" data-act="alg">Allergen check</button><button class="btn ghost sm" data-act="gst">Ghost stock</button><button class="btn ghost sm" data-act="hcp">Daily checks</button><button class="btn ghost sm" data-act="dpl">Crates and deposits</button><button class="btn ghost sm" data-act="crd">Store credit</button><button class="btn ghost sm" data-act="dst">Return to supplier</button><button class="btn ghost sm" data-act="tnp">Shop-in-shop payouts</button><button class="btn ghost sm" data-act="pkr">Packaging weight report</button><button class="btn ghost sm" data-act="bnd">Bundles</button><button class="btn ghost sm" data-act="bag">Bags and own-bag rewards</button><button class="btn ghost sm" data-act="wif">What if</button><button class="btn ghost sm" data-act="mgw">Margin waterfall</button><button class="btn ghost sm" data-act="prq">Payment requests</button><button class="btn ghost sm" data-act="mac">Money accounts</button><button class="btn ghost sm" data-act="gmr">Profit per shelf cm</button><button class="btn ghost sm" data-act="rbt">Supplier rebates</button><button class="btn ghost sm" data-act="cpk">Cash pickup</button><button class="btn ghost sm" data-act="exc">Excise estimate</button><button class="btn ghost sm" data-act="vlt">Big write-off rule</button><button class="btn ghost sm" data-act="aud">Store audit scores</button><button class="btn ghost sm" data-act="spc2">Spot counts</button><button class="btn ghost sm" data-act="pif">Pay-it-forward board</button><button class="btn ghost sm" data-act="sdl">Surplus sent on</button><button class="btn ghost sm" data-act="stt">System self-test</button><button class="btn ghost sm" data-act="sup">Sales report for a supplier</button><button class="btn ghost sm" data-act="bpk">Break a pack</button><button class="btn ghost sm" data-act="ppc">Price change helper</button><button class="btn ghost sm" data-act="bpu">Bulk price update</button><button class="btn ghost sm" data-act="mwl">Margin warning list</button><button class="btn ghost sm" data-act="wish">Customer wish list</button><button class="btn ghost sm" data-act="qxs">Quick expenses</button><button class="btn ghost sm" data-act="ros">Shift roster</button><button class="btn ghost sm" data-act="pod">Photo of the day</button><button class="btn ghost sm" data-act="tags">Price tags</button><button class="btn ghost sm" data-act="bei">Break-even per item</button><button class="btn ghost sm" data-act="expcal">Expiry calendar</button><button class="btn ghost sm" data-act="cscore">Customer credit score</button><button class="btn ghost sm" data-act="ckl">Opening checklist</button><button class="btn ghost sm" data-act="bksch">Backup schedule</button><button class="btn ghost sm" data-act="week">Weekly summary</button><button class="btn ghost sm" data-act="cuup">Staff cash-up</button><button class="btn ghost sm" data-act="sacct">Stock account</button><button class="btn ghost sm" data-act="supc">Supplier scorecard</button><button class="btn ghost sm" data-act="bin">Recently deleted</button><button class="btn ghost sm" data-act="pmbal">Balance check</button><button class="btn ghost sm" data-act="tiers">Customer tiers</button><button class="btn ghost sm" data-act="slow">Slow payers</button><button class="btn ghost sm" data-act="rcg">Receipt photos</button><button class="btn ghost sm" data-act="xfer">Transfer note</button><button class="btn ghost sm" data-act="phone">Change phone guide</button><button class="btn ghost sm" data-act="cph">Count photos</button><button class="btn ghost sm" data-act="season">Seasonal forecast</button><button class="btn ghost sm" data-act="due">Supplier due dates</button><button class="btn ghost sm" data-act="peak">Best selling times</button><button class="btn ghost sm" data-act="rets">Returns log</button><button class="btn ghost sm" data-act="rndp">Round prices</button><button class="btn ghost sm" data-act="abc">ABC analysis</button><button class="btn ghost sm" data-act="com">Staff commission</button><button class="btn ghost sm" data-act="expd">Expiry discounts</button><button class="btn ghost sm" data-act="spc">Supplier prices</button><button class="btn ghost sm" data-act="fbk">Customer feedback</button><button class="btn ghost sm" data-act="yoy">Year on year</button><button class="btn ghost sm" data-act="bday">Customer birthdays</button><button class="btn ghost sm" data-act="cnthist">Stock count report</button><button class="btn ghost sm" data-act="bcast">Promotion message</button><button class="btn ghost sm" data-act="catlg">Photo catalogue</button><button class="btn ghost sm" data-act="bun">Bundles</button><button class="btn ghost sm" data-act="po">Purchase order</button><button class="btn ghost sm" data-act="ebud">Expense budgets</button><button class="btn ghost sm" data-act="phist">Price history</button><button class="btn ghost sm" data-act="stg">Staff targets</button><button class="btn ghost sm" data-act="proof">Sales proof pages</button><button class="btn ghost sm" data-act="health">Data health check</button><button class="btn ghost sm" data-act="reord">Reorder hints</button><button class="btn ghost sm" data-act="trend">Sales trends</button><button class="btn ghost sm" data-act="profit">Profit breakdown</button><button class="btn ghost sm" data-act="chlog">Change log</button><button class="btn ghost sm" data-act="faq">Help and FAQ</button></div>';
+    h += '</section><section class="block"><div class="head"><h2>Insights</h2><span class="label">check and plan</span></div><div class="xgrid"><button class="btn ghost sm" data-act="acct">Accountant export</button><button class="btn ghost sm" data-act="mrep">Monthly report</button><button class="btn ghost sm" data-act="rsv">Reserved stock</button><button class="btn ghost sm" data-act="dead">Dead stock</button><button class="btn ghost sm" data-act="aging">Stock aging</button><button class="btn ghost sm" data-act="bi">Business intelligence</button><button class="btn ghost sm" data-act="lost">Lost sales</button><button class="btn ghost sm" data-act="bulk">Send reminders</button><button class="btn ghost sm" data-act="zrep">Z-report</button><button class="btn ghost sm" data-act="sbk">Sales breakdown</button><button class="btn ghost sm" data-act="lwt">Loss watch</button><button class="btn ghost sm" data-act="mdw">Expiry markdowns</button><button class="btn ghost sm" data-act="rcl">Batch recall</button><button class="btn ghost sm" data-act="cns">Consignment owed</button><button class="btn ghost sm" data-act="tsg">Transfer ideas</button><button class="btn ghost sm" data-act="pfz">Price freeze</button><button class="btn ghost sm" data-act="alg">Allergen check</button><button class="btn ghost sm" data-act="gst">Ghost stock</button><button class="btn ghost sm" data-act="hcp">Daily checks</button><button class="btn ghost sm" data-act="dpl">Crates and deposits</button><button class="btn ghost sm" data-act="crd">Store credit</button><button class="btn ghost sm" data-act="dst">Return to supplier</button><button class="btn ghost sm" data-act="tnp">Shop-in-shop payouts</button><button class="btn ghost sm" data-act="pkr">Packaging weight report</button><button class="btn ghost sm" data-act="bnd">Bundles</button><button class="btn ghost sm" data-act="bag">Bags and own-bag rewards</button><button class="btn ghost sm" data-act="wif">What if</button><button class="btn ghost sm" data-act="mgw">Margin waterfall</button><button class="btn ghost sm" data-act="prq">Payment requests</button><button class="btn ghost sm" data-act="mac">Money accounts</button><button class="btn ghost sm" data-act="gmr">Profit per shelf cm</button><button class="btn ghost sm" data-act="rbt">Supplier rebates</button><button class="btn ghost sm" data-act="cpk">Cash pickup</button><button class="btn ghost sm" data-act="exc">Excise estimate</button><button class="btn ghost sm" data-act="vlt">Big write-off rule</button><button class="btn ghost sm" data-act="aud">Store audit scores</button><button class="btn ghost sm" data-act="spc2">Spot counts</button><button class="btn ghost sm" data-act="pif">Pay-it-forward board</button><button class="btn ghost sm" data-act="sdl">Surplus sent on</button><button class="btn ghost sm" data-act="stt">System self-test</button><button class="btn ghost sm" data-act="sup">Sales report for a supplier</button><button class="btn ghost sm" data-act="bpk">Break a pack</button><button class="btn ghost sm" data-act="ppc">Price change helper</button><button class="btn ghost sm" data-act="bpu">Bulk price update</button><button class="btn ghost sm" data-act="mwl">Margin warning list</button><button class="btn ghost sm" data-act="wish">Customer wish list</button><button class="btn ghost sm" data-act="qxs">Quick expenses</button><button class="btn ghost sm" data-act="ros">Shift roster</button><button class="btn ghost sm" data-act="pod">Photo of the day</button><button class="btn ghost sm" data-act="tags">Price tags</button><button class="btn ghost sm" data-act="bei">Break-even per item</button><button class="btn ghost sm" data-act="expcal">Expiry calendar</button><button class="btn ghost sm" data-act="cscore">Customer credit score</button><button class="btn ghost sm" data-act="ckl">Opening checklist</button><button class="btn ghost sm" data-act="bksch">Backup schedule</button><button class="btn ghost sm" data-act="week">Weekly summary</button><button class="btn ghost sm" data-act="cuup">Staff cash-up</button><button class="btn ghost sm" data-act="sacct">Stock account</button><button class="btn ghost sm" data-act="supc">Supplier scorecard</button><button class="btn ghost sm" data-act="bin">Recently deleted</button><button class="btn ghost sm" data-act="pmbal">Balance check</button><button class="btn ghost sm" data-act="tiers">Customer tiers</button><button class="btn ghost sm" data-act="slow">Slow payers</button><button class="btn ghost sm" data-act="rcg">Receipt photos</button><button class="btn ghost sm" data-act="xfer">Transfer note</button><button class="btn ghost sm" data-act="phone">Change phone guide</button><button class="btn ghost sm" data-act="cph">Count photos</button><button class="btn ghost sm" data-act="season">Seasonal forecast</button><button class="btn ghost sm" data-act="due">Supplier due dates</button><button class="btn ghost sm" data-act="peak">Best selling times</button><button class="btn ghost sm" data-act="rets">Returns log</button><button class="btn ghost sm" data-act="rndp">Round prices</button><button class="btn ghost sm" data-act="abc">ABC analysis</button><button class="btn ghost sm" data-act="com">Staff commission</button><button class="btn ghost sm" data-act="expd">Expiry discounts</button><button class="btn ghost sm" data-act="spc">Supplier prices</button><button class="btn ghost sm" data-act="fbk">Customer feedback</button><button class="btn ghost sm" data-act="yoy">Year on year</button><button class="btn ghost sm" data-act="bday">Customer birthdays</button><button class="btn ghost sm" data-act="cnthist">Stock count report</button><button class="btn ghost sm" data-act="bcast">Promotion message</button><button class="btn ghost sm" data-act="catlg">Photo catalogue</button><button class="btn ghost sm" data-act="bun">Bundles</button><button class="btn ghost sm" data-act="po">Purchase order</button><button class="btn ghost sm" data-act="ebud">Expense budgets</button><button class="btn ghost sm" data-act="phist">Price history</button><button class="btn ghost sm" data-act="stg">Staff targets</button><button class="btn ghost sm" data-act="proof">Sales proof pages</button><button class="btn ghost sm" data-act="health">Data health check</button><button class="btn ghost sm" data-act="reord">Reorder hints</button><button class="btn ghost sm" data-act="trend">Sales trends</button><button class="btn ghost sm" data-act="profit">Profit breakdown</button><button class="btn ghost sm" data-act="chlog">Change log</button><button class="btn ghost sm" data-act="faq">Help and FAQ</button><button class="btn ghost sm" data-act="cnh">Category effect</button><button class="btn ghost sm" data-act="rst">Reset calendar</button><button class="btn ghost sm" data-act="lab">Staff hours and breaks</button><button class="btn ghost sm" data-act="ivc">Supplier invoice check</button><button class="btn ghost sm" data-act="vts">Customer votes</button><button class="btn ghost sm" data-act="mbr">Morning briefing</button><button class="btn ghost sm" data-act="yld">Yield tracker</button><button class="btn ghost sm" data-act="prp">Prep sheet</button><button class="btn ghost sm" data-act="dck">Delivery slots</button><button class="btn ghost sm" data-act="pwt">Price watch</button><button class="btn ghost sm" data-act="blb">Branch ranking</button><button class="btn ghost sm" data-act="cmp">Inspections and checks</button><button class="btn ghost sm" data-act="sub">Standing orders</button></div>';
     h += '</section><section class="block"><div class="head"><h2>Export</h2><span class="label">Excel and PDF</span></div>';
     if (DL) {
       h += '<div class="label" style="margin-bottom:8px">Period for the lists below</div><div class="chips" style="flex-wrap:wrap">' + [["all", "All time"], ["today", "Today"], ["yday", "Yesterday"], ["7", "7 days"], ["week", "This week"], ["30", "30 days"], ["month", "This month"], ["lmonth", "Last month"], ["90", "90 days"], ["year", "This year"], ["custom", "Custom"]].map(function (r) {
@@ -7883,6 +8250,13 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
         $("#bp-c", root).onchange = re; $("#bp-n", root).onchange = re; $("#bp-p", root).onchange = re;
         var go = $("#bp-go", root); if (go) go.onclick = function () {
           if (S.pfz) { toast(T("Prices are frozen.")); return; }
+          var bpr = "";
+          if (S.bpt > 0 && Math.abs(n) >= S.bpt) {
+            var why = (window.prompt(T("This is a big price change. Why is it needed? (required)")) || "").replace(/[\n\r]+/g, " ").trim().slice(0, 60); if (why.length < 3) return;
+            var ap = (window.prompt(T("Name of the person who approves it (required)")) || "").replace(/[\n\r]+/g, " ").trim().slice(0, 30); if (ap.length < 2) return;
+            bpr = " · " + why + " (approved by " + ap + ")";
+          }
+          logPush("Bulk price change", (cat || T("All items")) + " " + (n > 0 ? "+" : "") + n + "% · " + L.length + " " + T("items") + bpr);
           S.bpu = {date: Date.now(), rows: L.map(function (x) { return [x.p.id, x.p.price, x.p.wp || 0]; })};
           L.forEach(function (x) { x.p.price = x.np; if (x.p.wp > 0) x.p.wp = x.nw; }); S.bpu = bpuClean(S.bpu); save(); render(); closeSheet(); toast(L.length + " " + T("prices updated"));
         };
@@ -9178,7 +9552,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
       });
   }
   var BP = {a: 0, b: 0, u: "6", n: "1"};
-  function bpSheet(msg) {
+  function bpkSheet(msg) {
     var P = S.products.filter(function (p) { return !p.ex; }); if (!P.length) P = S.products.slice(); P.sort(function (a, b) { return a.name.localeCompare(b.name); }); var opt = function (sel) { return '<option value="0">' + esc(T("Choose an item")) + '</option>' + P.map(function (x) { return '<option value="' + x.id + '"' + (x.id === sel ? " selected" : "") + '>' + esc(x.name) + '</option>'; }).join(""); };
     openSheet("Break a pack",
       '<p class="hint" style="margin:0 0 12px">' + esc(T("When a pack, carton or box is opened to sell single pieces, turn it into pieces here. The packs come out of stock and the pieces go in, so your counts stay right. Both must already be items in your list.")) + '</p>' +
@@ -9199,7 +9573,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
           var pcs = u * n;
           stTake(a, loc, n); stAdd(b, loc, "", pcs);
           addMove(a, -n, "Pack opened" + (S.locs.length > 1 ? " · " + locName(loc) : "")); addMove(b, pcs, "From opened pack" + (S.locs.length > 1 ? " · " + locName(loc) : ""));
-          save(); render(); bpSheet(n + " × " + a.name + " → " + pcs + " × " + b.name);
+          save(); render(); bpkSheet(n + " × " + a.name + " → " + pcs + " × " + b.name);
         };
       });
   }
@@ -11326,9 +11700,22 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
     else if (a === "spc2") { scSheet(); }
     else if (a === "pif") { pifSheet(); }
     else if (a === "sdl") { sdSheet(); }
+    else if (a === "cnh") { if (OWN()) cnhSheet(); }
+    else if (a === "rst") { rstSheet(); }
+    else if (a === "lab") { if (OWN()) labSheet(); }
+    else if (a === "ivc") { if (OWN()) ivcSheet(); }
+    else if (a === "vts") { vtsSheet(); }
+    else if (a === "yld") { yldSheet(); }
+    else if (a === "prp") { prpSheet(); }
+    else if (a === "dck") { dckSheet(); }
+    else if (a === "pwt") { if (OWN()) pwtSheet(); }
+    else if (a === "mbr") { mbrSheet(); }
+    else if (a === "blb") { if (OWN()) blbSheet(); }
+    else if (a === "cmp") { cmpSheet(); }
+    else if (a === "sub") { subSheet(); }
     else if (a === "stt") { stSheet(); }
     else if (a === "sup") { ssSheet(); }
-    else if (a === "bpk") { if (OWN()) bpSheet(); }
+    else if (a === "bpk") { if (OWN()) bpkSheet(); }
     else if (a === "ppc") { if (OWN()) ppSheet(); }
     else if (a === "bpu") { if (OWN()) bpSheet(); }
     else if (a === "mwl") { if (OWN()) mwSheet(); }
