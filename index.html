@@ -1318,9 +1318,15 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
 
   /* ---------- sheets ---------- */
   var sheetOpener = null;
+  var sheetBack = false, lastSheetTitle = "";
   function openSheet(title, html, mount) {
-    if (!$("#overlay .sheet")) sheetOpener = document.activeElement;
-    $("#overlay").innerHTML = '<div class="scrim" data-act="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(title) + '"><div class="hd"><h2>' + esc(title) + '</h2><button class="iconbtn" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' + html + '</div></div>';
+    var prevSh = $("#overlay .sheet");
+    if (!prevSh) sheetOpener = document.activeElement;
+    if (title === "Settings" || !prevSh) sheetBack = false;
+    else if (lastSheetTitle === "Settings") sheetBack = true;
+    if (!prevSh || title === "Settings" || !sheetBack) lastSheetTitle = title;
+    var arrow = '<button class="iconbtn" data-act="' + (title === "Settings" ? "close" : "sback") + '" aria-label="' + esc(T("Back")) + '"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>';
+    $("#overlay").innerHTML = '<div class="scrim" data-act="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(title) + '"><div class="hd">' + ((title === "Settings" || sheetBack) ? arrow : '') + '<h2 style="flex:1">' + esc(title) + '</h2><button class="iconbtn" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' + html + '</div></div>';
     hsHold();
     if (mount) mount($(".sheet"));
     var shEl = $("#overlay .sheet"); if (shEl) { shEl.setAttribute("tabindex", "-1"); try { shEl.focus({preventScroll: true}); } catch (e) {} }
@@ -11782,6 +11788,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
     if (a === "close") closeSheet();
     else if (a === "tab") { tab = t.dataset.tab; render(); window.scrollTo(0, 0); }
     else if (a === "settings") { if (ADMIN()) settings(); }
+    else if (a === "sback") { if (ADMIN()) settings(); else closeSheet(); }
     else if (a === "lock") lockApp();
     else if (a === "privacy") privacySheet();
     else if (a === "manual") manualSheet();
