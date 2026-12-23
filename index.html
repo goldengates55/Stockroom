@@ -362,6 +362,10 @@ header.top h1{font-size:21px}
 .btn,.chip,.cobtn,.iconbtn{min-height:44px}
 .btn.sm{min-width:44px}
 .chips .chip,.chip{display:inline-flex;align-items:center;justify-content:center}
+  .tapcard{border:2px solid var(--accent,#2f5fd0)!important;border-radius:14px!important;background:color-mix(in srgb,var(--accent,#2f5fd0) 10%,var(--card,#fff))!important;box-shadow:0 3px 8px rgba(0,0,0,.16);cursor:pointer}
+  .tapcard .name{font-weight:700;color:var(--accent,#2f5fd0)}
+  .tapcard::before{content:"TAP";order:2;font-size:10px;font-weight:700;letter-spacing:.08em;color:#fff;background:var(--accent,#2f5fd0);border-radius:10px;padding:3px 8px;margin-left:8px}
+  .tapcard:active{transform:translateY(1px);box-shadow:0 1px 3px rgba(0,0,0,.25)}
 </style>
 <style>
 #splash{position:fixed;inset:0;z-index:9999;background:#050b24;color:#e8f0ff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;pointer-events:none;animation:splashOut .45s ease 1.5s forwards}
@@ -413,7 +417,7 @@ header.top h1{font-size:21px}
      The screens are written in English in the code. With French on, a translator rewrites every piece of text the page shows,
      and the text that goes into receipts, PDFs and CSV files, using the word list and patterns below.
      The choice belongs to this phone and browser, so it is kept apart from your business data and backups. */
-  var APP_VERSION = "3.36", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
+  var APP_VERSION = "3.37", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
 
   var LOGDEF = {
     crt: {max: 200, f: [["name", "t", 30, 1], ["skill", "t", 40, 1], ["exp", "d", 0, 0]], l: {name: "Staff name", skill: "Skill or certificate", exp: "Expires on (optional)"}},
@@ -1445,7 +1449,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
       h += '<button class="btn ghost block" style="margin-top:10px" data-act="restock">Plan a restock order</button>';
     } else h += '<div class="list"><div class="empty">Everything is above its reorder level.</div></div>';
     h += '</section>'; B.lo = h; h = "";
-    h += (function () { var k = cashDay(ymd(Date.now())); return '<section class="block"><button class="item" data-act="cash"><div class="main"><div class="name">Cash drawer</div><div class="sub">' + esc(T(k.close != null ? "Counted today" : k.open != null || k.rec ? "Open today" : "Not opened today") + " · " + T("Expected") + " " + money(k.expected)) + '</div></div><b class="mono">' + esc(T(diffText(k.diff))) + '</b></button></section>'; })() + (!OWN() ? '' : '<section class="block"><div class="head"><h2>Totals</h2></div><div class="list"><div class="item"><div class="main">Completed sales</div><b class="mono">' + esc(money(sales)) + '</b></div><div class="item"><div class="main">Completed purchases</div><b class="mono">' + esc(money(buys)) + '</b></div><div class="item"><div class="main">Draft orders waiting</div><b class="mono">' + drafts + '</b></div>' +
+    h += (function () { var k = cashDay(ymd(Date.now())); return '<section class="block"><button class="item tapcard" data-act="cash"><div class="main"><div class="name">Cash drawer</div><div class="sub">' + esc(T(k.close != null ? "Counted today" : k.open != null || k.rec ? "Open today" : "Not opened today") + " · " + T("Expected") + " " + money(k.expected)) + '</div></div><b class="mono">' + esc(T(diffText(k.diff))) + '</b></button></section>'; })() + (!OWN() ? '' : '<section class="block"><div class="head"><h2>Totals</h2></div><div class="list"><div class="item"><div class="main">Completed sales</div><b class="mono">' + esc(money(sales)) + '</b></div><div class="item"><div class="main">Completed purchases</div><b class="mono">' + esc(money(buys)) + '</b></div><div class="item"><div class="main">Draft orders waiting</div><b class="mono">' + drafts + '</b></div>' +
       '<button class="item" data-act="owing"><div class="main">Customers owe you</div><b class="mono' + (owingTotal("sale") > 0 ? ' neg' : '') + '">' + esc(money(owingTotal("sale"))) + '</b></button>' +
       '<button class="item" data-act="owing"><div class="main">You owe suppliers</div><b class="mono' + (owingTotal("purchase") > 0 ? ' neg' : '') + '">' + esc(money(owingTotal("purchase"))) + '</b></button></div></section>');
     B.cs = h; h = hhead + homeBlocks(B);
