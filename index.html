@@ -417,7 +417,7 @@ header.top h1{font-size:21px}
      The screens are written in English in the code. With French on, a translator rewrites every piece of text the page shows,
      and the text that goes into receipts, PDFs and CSV files, using the word list and patterns below.
      The choice belongs to this phone and browser, so it is kept apart from your business data and backups. */
-  var APP_VERSION = "3.50", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
+  var APP_VERSION = "3.51", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
 
   var LOGDEF = {
     crt: {max: 200, f: [["name", "t", 30, 1], ["skill", "t", 40, 1], ["exp", "d", 0, 0]], l: {name: "Staff name", skill: "Skill or certificate", exp: "Expires on (optional)"}},
@@ -1441,7 +1441,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
     else if (pendingBack) { backFn = pendingBack; pendingBack = null; }
     else if (lastSheetTitle === "Settings" && !backFn) backFn = function () { if (ADMIN()) settings(); else closeSheet(); };
     if (!prevSh || title === "Settings" || !backFn) lastSheetTitle = title;
-    var docSh = /#|^INV|invoice|facture|receipt|reçu/i.test(title), arrow = '<button class="iconbtn" data-act="' + (title === "Settings" || (docSh && !backFn) ? "close" : "sback") + '" aria-label="' + esc(T("Back")) + '"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>';
+    var docSh = /#|^INV|invoice|facture|receipt|reçu/i.test(title) || /^(Find a feature|Trouver une fonction)$/.test(title), arrow = '<button class="iconbtn" data-act="' + (title === "Settings" || (docSh && !backFn) ? "close" : "sback") + '" aria-label="' + esc(T("Back")) + '"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>';
     $("#overlay").innerHTML = '<div class="scrim" data-act="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(title) + '"><div class="hd">' + ((title === "Settings" || docSh || backFn) ? arrow : '') + '<h2 style="flex:1">' + esc(title) + '</h2><button class="iconbtn" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' + html + '</div></div>';
     hsHold();
     if (mount) mount($(".sheet"));
@@ -9957,7 +9957,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
     openSheet(T("Find a feature"),
       '<input id="ff-q" type="search" placeholder="' + esc(T("Type what you want to do, for example visa, expiry or payment")) + '" autocomplete="off" aria-label="' + esc(T("Search features")) + '"><div class="sub" style="margin-top:6px">' + tot + " " + esc(T("features")) + '</div><div id="ff-r"></div>',
       function (root) {
-        var q = $("#ff-q", root), r = $("#ff-r", root); r.innerHTML = home(); setTimeout(function () { try { q.focus(); } catch (e) {} }, 100);
+        var q = $("#ff-q", root), r = $("#ff-r", root); r.innerHTML = home();
         q.oninput = function () { r.innerHTML = q.value.trim() ? find(q.value.trim()) : home(); };
         r.onclick = function (e) {
           var g = e.target.closest("[data-ffg]"), b = e.target.closest("[data-ff]");
