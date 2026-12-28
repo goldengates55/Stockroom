@@ -417,7 +417,7 @@ header.top h1{font-size:21px}
      The screens are written in English in the code. With French on, a translator rewrites every piece of text the page shows,
      and the text that goes into receipts, PDFs and CSV files, using the word list and patterns below.
      The choice belongs to this phone and browser, so it is kept apart from your business data and backups. */
-  var APP_VERSION = "3.54", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
+  var APP_VERSION = "3.55", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
 
   var LOGDEF = {
     smv: {max: 500, f: [["date", "d", 0, 1], ["item", "t", 40, 1], ["from", "t", 20, 1], ["to", "t", 20, 1]], l: {date: "Date moved", item: "Item", from: "From shelf or position", to: "To shelf or position"}},
@@ -11214,7 +11214,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
         el.innerHTML = '<div style="display:flex;justify-content:space-between"><span>' + esc(T("Received")) + '</span><b class="mono">' + esc(money(r.tendered)) + '</b></div>' + (r.change > 0 ? '<div style="display:flex;justify-content:space-between;font-size:20px"><span>' + esc(T("Change to give")) + '</span><b class="mono">' + esc(money(r.change)) + '</b></div>' : '') + (r.credit > 0 ? '<div style="display:flex;justify-content:space-between"><span class="neg">' + esc(T("On credit (customer owes)")) + '</span><b class="mono neg">' + esc(money(r.credit)) + '</b></div>' : ''); return r;
       }
       function rebuild() {
-        read(); var tmp = document.createElement("div"); tmp.innerHTML = html(); root.querySelector("#pp-rows").innerHTML = tmp.querySelector("#pp-rows").innerHTML; sum();
+        var tmp = document.createElement("div"); tmp.innerHTML = html(); root.querySelector("#pp-rows").innerHTML = tmp.querySelector("#pp-rows").innerHTML; sum();
       }
       sum();
       root.addEventListener("input", function (e) { if (e.target.matches("[data-ra]")) sum(); });
@@ -11222,9 +11222,9 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
       root.addEventListener("click", function (e) {
         var q = e.target.closest("[data-q]"), x = e.target.closest("[data-rx]");
         if (q) { read(); var i = rows.map(function (r) { return r.m; }).indexOf("cash"); if (i < 0) { rows.unshift({m: "cash", amt: ""}); i = 0; } rows[i].amt = q.dataset.q; rows.forEach(function (r, k) { if (k !== i && r.m === "cash") r.amt = ""; }); rebuild(); }
-        else if (x) { read(); rows.splice(+x.dataset.rx, 1); rebuild(); }
+        else if (x) { read(); rows.splice(+x.dataset.rx, 1); if (!rows.length) rows.push({m: "cash", amt: ""}); rebuild(); }
       });
-      $("#pp-add", root).onclick = function () { read(); if (rows.length < 5) { rows.push({m: "mtn", amt: ""}); rebuild(); } };
+      $("#pp-add", root).onclick = function () { read(); if (rows.length < 5) { rows.push({m: "mtn", amt: ""}); rebuild(); var ins = root.querySelectorAll("[data-ra]"), li = ins[ins.length - 1]; if (li) { try { li.scrollIntoView({block: "center"}); li.focus(); } catch (e) {} } } };
       $("#pp-back", root).onclick = function () { posSheet(); };
       $("#pp-rq", root).onclick = function () {
         read(); var o = rows.filter(function (r) { return r.m !== "cash" && r.m !== "cr" && num(r.amt) > 0; })[0], oth = rows.reduce(function (t, r) { return t + (r !== o && num(r.amt) > 0 ? num(r.amt) : 0); }, 0);
