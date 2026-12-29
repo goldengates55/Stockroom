@@ -42,12 +42,11 @@
 
 /* colour themes (opt-in): Canadian maple red, and high contrast */
 /* Canada theme: plain flat design, red header, grey page, white rounded cards, dark bottom bar */
-:root[data-skin="ca"]{--bg:#f2f2f4;--surface:#ffffff;--ink:#1c1c1e;--mute:#66666c;--line:#e4e4e8;--accent:#d92d33;--accent-ink:#ffffff;--alert:#a84300;--ok:#15803d;--wash:#f0f0f3;--display:var(--body)}
+:root[data-skin="ca"]{--bg:#f2f2f4;--surface:#ffffff;--ink:#1c1c1e;--mute:#66666c;--line:#e4e4e8;--accent:#d92d33;--accent-ink:#ffffff;--alert:#a84300;--ok:#15803d;--wash:#f0f0f3}
 @media (prefers-color-scheme:dark){:root[data-skin="ca"]:not([data-theme="light"]){--bg:#111113;--surface:#1c1c1f;--ink:#f4f4f5;--mute:#a2a2a9;--line:#2e2e33;--accent:#ff6b66;--accent-ink:#1a0000;--alert:#ffa060;--wash:#26262a}}
 :root[data-skin="ca"] body::before{background:#dc2f35}
 :root[data-skin="ca"] header.top{background:#dc2f35;color:#fff;margin-inline:-16px;padding-inline:16px;padding-block:16px 18px;border-radius:0 0 28px 28px;box-shadow:none;border:0;margin-bottom:16px}
 :root[data-skin="ca"] header.top h1,:root[data-skin="ca"] header.top .cobtn,:root[data-skin="ca"] header.top .cobtn svg{color:#fff}
-:root[data-skin="ca"] header.top h1{font-size:20px;text-transform:none;letter-spacing:0;font-weight:700}
 :root[data-skin="ca"] .brandtag{color:#ffd9d7;letter-spacing:.08em}
 :root[data-skin="ca"] header.top .iconbtn{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:16px}
 :root[data-skin="ca"] header.top :focus-visible,:root[data-skin="ca"] .tabs :focus-visible,:root[data-skin="ca"] #lock :focus-visible,:root[data-skin="ca"] .about :focus-visible{outline-color:#fff}
@@ -66,9 +65,6 @@
 :root[data-skin="ca"] input,:root[data-skin="ca"] select,:root[data-skin="ca"] textarea{border-radius:16px}
 :root[data-skin="ca"] .banner{border-radius:18px}
 :root[data-skin="ca"] .sheet{border-radius:28px 28px 0 0}
-:root[data-skin="ca"] .block>.head h2,:root[data-skin="ca"] .sheet h2{text-transform:none;letter-spacing:0;font-weight:700}
-:root[data-skin="ca"] .block>.head h2{font-size:19px}
-:root[data-skin="ca"] .sheet h2{font-size:22px}
 :root[data-skin="ca"] #lock,:root[data-skin="ca"] #expired{background:#dc2f35}
 :root[data-skin="ca"] #lock p,:root[data-skin="ca"] #lock .sub{color:#ffe3e1!important}
 :root[data-skin="ca"] #lock .btn{background:#fff;border-color:#fff;color:#a3161c}
@@ -436,7 +432,7 @@ header.top h1{font-size:21px}
      The screens are written in English in the code. With French on, a translator rewrites every piece of text the page shows,
      and the text that goes into receipts, PDFs and CSV files, using the word list and patterns below.
      The choice belongs to this phone and browser, so it is kept apart from your business data and backups. */
-  var APP_VERSION = "3.62", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
+  var APP_VERSION = "3.63", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
 
   var LOGDEF = {
     smv: {max: 500, f: [["date", "d", 0, 1], ["item", "t", 40, 1], ["from", "t", 20, 1], ["to", "t", 20, 1]], l: {date: "Date moved", item: "Item", from: "From shelf or position", to: "To shelf or position"}},
