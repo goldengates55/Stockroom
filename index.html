@@ -4,7 +4,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#050b24">
-<script>try{var __k=localStorage.getItem("stockroom.th");var __t=localStorage.getItem("stockroom.ts");if(__t==="l"||__t==="xl")document.documentElement.setAttribute("data-ts",__t);if(__k==="ca"||__k==="hc"){document.documentElement.setAttribute("data-skin",__k);document.querySelector('meta[name="theme-color"]').setAttribute("content",__k==="ca"?"#4a0707":"#000000");}}catch(e){}</script>
+<script>try{var __k=localStorage.getItem("stockroom.th");var __t=localStorage.getItem("stockroom.ts");if(__t==="l"||__t==="xl")document.documentElement.setAttribute("data-ts",__t);if(__k==="ca"||__k==="hc"){document.documentElement.setAttribute("data-skin",__k);document.querySelector('meta[name="theme-color"]').setAttribute("content",__k==="ca"?"#dc2f35":"#000000");}}catch(e){}</script>
 <link rel="icon" href="icon-192.png">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Stock inventory for travel applicants and factory or warehouse owners. Works offline on your phone: stock, sales, debts, reports, barcodes and PDF receipts.">
@@ -41,22 +41,41 @@
 
 
 /* colour themes (opt-in): Canadian maple red, and high contrast */
-:root[data-skin="ca"]{--bg:#fdf1f0;--surface:#ffffff;--ink:#220b0a;--mute:#6a4643;--line:#efcfcc;--accent:#c8161d;--accent-ink:#ffffff;--alert:#9a4400;--ok:#15803d;--wash:#fbe1df}
-@media (prefers-color-scheme:dark){:root[data-skin="ca"]:not([data-theme="light"]){--bg:#1c0606;--surface:#2b0d0d;--ink:#fdeceb;--mute:#e0b4b0;--line:#5a1c1c;--accent:#ff6a5f;--accent-ink:#220000;--alert:#ffa060;--wash:#3a1111}}
-:root[data-skin="ca"] body::before{background:#4a0707}
-:root[data-skin="ca"] header.top{background:radial-gradient(60% 140% at 90% 135%,rgba(255,255,255,.28),rgba(255,255,255,0) 62%),linear-gradient(135deg,#4a0707 0%,#a5111a 58%,#d52b1e 135%);border-bottom:2px solid #fff;border-image:linear-gradient(90deg,#fff,#f5b5b0,#fff) 1;box-shadow:0 8px 20px rgba(74,7,7,.3)}
-:root[data-skin="ca"] .brandtag{color:#fff}
-:root[data-skin="ca"] .tabs{background:#4a0707;border-top:1px solid #7a1a1a}
-:root[data-skin="ca"] .tabs button{color:#f0c4c0}
-:root[data-skin="ca"] .tabs button.on{color:#fff;box-shadow:inset 0 2px 0 #fff}
+/* Canada theme: plain flat design, red header, grey page, white rounded cards, dark bottom bar */
+:root[data-skin="ca"]{--bg:#f2f2f4;--surface:#ffffff;--ink:#1c1c1e;--mute:#66666c;--line:#e4e4e8;--accent:#d92d33;--accent-ink:#ffffff;--alert:#a84300;--ok:#15803d;--wash:#f0f0f3;--display:var(--body)}
+@media (prefers-color-scheme:dark){:root[data-skin="ca"]:not([data-theme="light"]){--bg:#111113;--surface:#1c1c1f;--ink:#f4f4f5;--mute:#a2a2a9;--line:#2e2e33;--accent:#ff6b66;--accent-ink:#1a0000;--alert:#ffa060;--wash:#26262a}}
+:root[data-skin="ca"] body::before{background:#dc2f35}
+:root[data-skin="ca"] header.top{background:#dc2f35;color:#fff;margin-inline:-16px;padding-inline:16px;padding-block:16px 18px;border-radius:0 0 28px 28px;box-shadow:none;border:0;margin-bottom:16px}
+:root[data-skin="ca"] header.top h1,:root[data-skin="ca"] header.top .cobtn,:root[data-skin="ca"] header.top .cobtn svg{color:#fff}
+:root[data-skin="ca"] header.top h1{font-size:20px;text-transform:none;letter-spacing:0;font-weight:700}
+:root[data-skin="ca"] .brandtag{color:#ffd9d7;letter-spacing:.08em}
+:root[data-skin="ca"] header.top .iconbtn{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:16px}
 :root[data-skin="ca"] header.top :focus-visible,:root[data-skin="ca"] .tabs :focus-visible,:root[data-skin="ca"] #lock :focus-visible,:root[data-skin="ca"] .about :focus-visible{outline-color:#fff}
-:root[data-skin="ca"] #lock,:root[data-skin="ca"] #expired{background:radial-gradient(110% 70% at 85% 0%,#d52b1e 0%,#8a0f14 40%,#3a0505 78%)}
-:root[data-skin="ca"] #lock p,:root[data-skin="ca"] #lock .sub{color:#f5d0cd!important}
-:root[data-skin="ca"] #lock .btn{background:#fff;border-color:#fff;color:#7a0b10}
+:root[data-skin="ca"] .tabs{background:#1e1e20;border-top:0;border-radius:24px 24px 0 0}
+:root[data-skin="ca"] .tabs button{color:#b4b4ba}
+:root[data-skin="ca"] .tabs button.on{color:#fff;box-shadow:none}
+:root[data-skin="ca"] .tabs button.on svg{stroke:#ff5a5f}
+:root[data-skin="ca"] .stats .label{letter-spacing:.03em;font-size:11px}
+:root[data-skin="ca"] .btn{border-radius:999px;font-weight:700}
+:root[data-skin="ca"] .btn.ghost{border-width:1.5px}
+:root[data-skin="ca"] .btn.sm{border-radius:999px}
+:root[data-skin="ca"] .chip{border-radius:999px}
+:root[data-skin="ca"] .list,:root[data-skin="ca"] .rev,:root[data-skin="ca"] .stats{border-radius:20px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+:root[data-skin="ca"] .stats{background:var(--surface);padding:0 14px;border-block:1px solid var(--line)}
+:root[data-skin="ca"] .rev{background:var(--surface)}
+:root[data-skin="ca"] input,:root[data-skin="ca"] select,:root[data-skin="ca"] textarea{border-radius:16px}
+:root[data-skin="ca"] .banner{border-radius:18px}
+:root[data-skin="ca"] .sheet{border-radius:28px 28px 0 0}
+:root[data-skin="ca"] .block>.head h2,:root[data-skin="ca"] .sheet h2{text-transform:none;letter-spacing:0;font-weight:700}
+:root[data-skin="ca"] .block>.head h2{font-size:19px}
+:root[data-skin="ca"] .sheet h2{font-size:22px}
+:root[data-skin="ca"] #lock,:root[data-skin="ca"] #expired{background:#dc2f35}
+:root[data-skin="ca"] #lock p,:root[data-skin="ca"] #lock .sub{color:#ffe3e1!important}
+:root[data-skin="ca"] #lock .btn{background:#fff;border-color:#fff;color:#a3161c}
 :root[data-skin="ca"] #lock .btn.ghost{background:transparent;color:#fff;border-color:transparent}
-:root[data-skin="ca"] .about{background:linear-gradient(135deg,#4a0707,#a5111a 70%,#d52b1e 160%);border-bottom:3px solid #fff}
+:root[data-skin="ca"] .about{background:#dc2f35;border-bottom:0;border-radius:0 0 28px 28px}
 :root[data-skin="ca"] .about .aname{color:#fff}
-:root[data-skin="ca"] #splash{background:#4a0707}
+:root[data-skin="ca"] #splash{background:#dc2f35}
 :root[data-skin="hc"]{--bg:#ffffff;--surface:#ffffff;--ink:#000000;--mute:#262626;--line:#000000;--accent:#0030b3;--accent-ink:#ffffff;--alert:#8a2500;--ok:#0b5d27;--wash:#e6ecff}
 @media (prefers-color-scheme:dark){:root[data-skin="hc"]:not([data-theme="light"]){--bg:#000000;--surface:#000000;--ink:#ffffff;--mute:#e6e6e6;--line:#ffffff;--accent:#ffe600;--accent-ink:#000000;--alert:#ffb347;--ok:#6dff9c;--wash:#1a1a00}}
 :root[data-skin="hc"] body::before{background:#000}
@@ -417,7 +436,7 @@ header.top h1{font-size:21px}
      The screens are written in English in the code. With French on, a translator rewrites every piece of text the page shows,
      and the text that goes into receipts, PDFs and CSV files, using the word list and patterns below.
      The choice belongs to this phone and browser, so it is kept apart from your business data and backups. */
-  var APP_VERSION = "3.61", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
+  var APP_VERSION = "3.62", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
 
   var LOGDEF = {
     smv: {max: 500, f: [["date", "d", 0, 1], ["item", "t", 40, 1], ["from", "t", 20, 1], ["to", "t", 20, 1]], l: {date: "Date moved", item: "Item", from: "From shelf or position", to: "To shelf or position"}},
@@ -6523,7 +6542,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
       bt("sv-job", "New job and invoice", "") + bt("sv-inv", "All invoices", "ghost") + '<div class="two"><button type="button" class="btn block" id="sv-cin" style="margin-top:8px">' + esc(T("Cash In")) + '</button><button type="button" class="btn block" id="sv-cout" style="margin-top:8px">' + esc(T("Cash Out")) + '</button></div>' + bt("sv-cbk", "Cash book", "ghost") + '<div class="two">' + '<button type="button" class="btn ghost block" id="sv-jobs" style="margin-top:8px">' + esc(T("Jobs")) + '</button><button type="button" class="btn ghost block" id="sv-owe" style="margin-top:8px">' + esc(T("Customers owe you")) + '</button></div>' +
       '<div class="two"><button type="button" class="btn ghost block" id="sv-rem" style="margin-top:8px">' + esc(T("Payment reminders")) + '</button><button type="button" class="btn ghost block" id="sv-tp" style="margin-top:8px">' + esc(T("Travel pack")) + '</button></div>' +
       '<div class="label" style="margin:14px 0 6px">' + esc(T("Also selling products?")) + '</div><div class="two"><button type="button" class="btn ghost block" id="sv-sell">' + esc(T("Sell a product")) + '</button><button type="button" class="btn ghost block" id="sv-add">' + esc(T("Add a product")) + '</button></div>' +
-      '<label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="sv-sbs"' + (S.sbs ? ' checked' : '') + '> <span>' + esc(T("Show my stock and POS on Home too")) + '</span></label>';
+      '<label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" style="width:24px;min-height:24px;height:24px;flex:none;accent-color:var(--accent)" id="sv-sbs"' + (S.sbs ? ' checked' : '') + '> <span>' + esc(T("Show my stock and POS on Home too")) + '</span></label>';
     if (L.length) h += '<div class="label" style="margin:14px 0 6px">' + esc(T("Latest invoices")) + '</div><div class="list">' + L.slice(0, 5).map(function (o) {
       return '<button class="item" data-id="' + o.id + '"><div class="main"><div class="name">' + esc(invNo(o) + " · " + (o.party || "")) + '</div><div class="sub">' + esc(T(invStatus(o))) + '</div></div><b class="mono">' + esc(money(orderTotal(o))) + '</b></button>';
     }).join("") + '</div>';
@@ -6575,8 +6594,8 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
       '<p class="hint" style="margin:10px 0">' + esc(T("The app produces records, not proof. Embassies also ask for bank statements and tax papers. Keep every record honest.")) + '</p>' +
       (hasPDF() ? '<button type="button" class="btn block" data-act="export-pdf" data-x="pack" style="margin-bottom:10px">' + esc(T("Prepare my pack (one PDF)")) + '</button><div class="xgrid">' + b("pack", "Visa evidence pack") + a("proof", "Monthly sales proof") + b("bizhist", "Business history") + b("incstmt", "Income statement") + b("funds", "Funds summary") + b("profile", "Business profile") + b("invoices", "Invoices") + b("expenses", "Expenses") + b("income", "Other income") + a("letter", "Summary letter") + '</div>' : '<p class="hint">' + esc(T("PDF export is not available right now.")) + '</p>') +
       '<div class="xgrid" style="margin-top:8px">' + (S.sbm ? a("svd", "Service desk") : a("svm", "Service mode")) + a("dab", "Days abroad") + a("interview", "Know your numbers") + a("travel", "My application") + '</div>' +
-      '<label style="display:flex;gap:8px;align-items:center;margin-top:14px"><input type="checkbox" id="tpk-sbm"' + (S.sbm ? ' checked' : '') + '> <span>' + esc(T("Service business mode: hide stock screens on Home, show Jobs and Invoices first")) + '</span></label>' +
-      '<label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="tpk-mrm"' + (S.mrm ? ' checked' : '') + '> <span>' + esc(T("Remind me when a month has no records")) + '</span></label>';
+      '<label style="display:flex;gap:8px;align-items:center;margin-top:14px"><input type="checkbox" style="width:24px;min-height:24px;height:24px;flex:none;accent-color:var(--accent)" id="tpk-sbm"' + (S.sbm ? ' checked' : '') + '> <span>' + esc(T("Service business mode: hide stock screens on Home, show Jobs and Invoices first")) + '</span></label>' +
+      '<label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" style="width:24px;min-height:24px;height:24px;flex:none;accent-color:var(--accent)" id="tpk-mrm"' + (S.mrm ? ' checked' : '') + '> <span>' + esc(T("Remind me when a month has no records")) + '</span></label>';
     openSheet("Travel pack", h, function (root) {
       $("#tpk-sbm", root).onchange = function () { S.sbm = this.checked; save(); render(); };
       $("#tpk-mrm", root).onchange = function () { S.mrm = this.checked; save(); render(); };
@@ -13189,7 +13208,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
         shp.onchange = function () { try { if (this.value) localStorage.setItem("stockroom.hp", "1"); else localStorage.removeItem("stockroom.hp"); } catch (e) {} HAP = this.value === "1"; if (HAP) buzz(); };
         sts.onchange = function () { var v = sts.value; try { if (v) localStorage.setItem("stockroom.ts", v); else localStorage.removeItem("stockroom.ts"); } catch (e) {} if (v) document.documentElement.setAttribute("data-ts", v); else document.documentElement.removeAttribute("data-ts"); };
         var sth = $("#s-th", root); try { sth.value = localStorage.getItem("stockroom.th") || ""; } catch (e) {}
-        sth.onchange = function () { var v = sth.value; try { if (v) localStorage.setItem("stockroom.th", v); else localStorage.removeItem("stockroom.th"); } catch (e) {} if (v) document.documentElement.setAttribute("data-skin", v); else document.documentElement.removeAttribute("data-skin"); var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", v === "ca" ? "#4a0707" : v === "hc" ? "#000000" : "#050b24"); };
+        sth.onchange = function () { var v = sth.value; try { if (v) localStorage.setItem("stockroom.th", v); else localStorage.removeItem("stockroom.th"); } catch (e) {} if (v) document.documentElement.setAttribute("data-skin", v); else document.documentElement.removeAttribute("data-skin"); var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", v === "ca" ? "#dc2f35" : v === "hc" ? "#000000" : "#050b24"); };
         var su = $("#s-us", root); su.value = US ? "1" : ""; su.onchange = function () { US = su.value === "1"; try { if (US) localStorage.setItem("stockroom.us", "1"); else localStorage.removeItem("stockroom.us"); } catch (e) {} trTree(document.body); render(); };
         var so = $("#s-loc", root); so.value = LOCALE; so.onchange = function () { LOCALE = so.value; try { if (LOCALE) localStorage.setItem(LOCALE_KEY, LOCALE); else localStorage.removeItem(LOCALE_KEY); } catch (e) {} render(); };
         $("#sh-open", root).onclick = shareSheet; $("#qr-open", root).onclick = qrSheet; $("#pv-open", root).onclick = privacySheet; $("#mn-open", root).onclick = manualSheet; $("#pv-dl", root).onclick = downloadAllData; $("#pv-all", root).onclick = eraseAll;
