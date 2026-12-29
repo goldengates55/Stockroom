@@ -417,7 +417,7 @@ header.top h1{font-size:21px}
      The screens are written in English in the code. With French on, a translator rewrites every piece of text the page shows,
      and the text that goes into receipts, PDFs and CSV files, using the word list and patterns below.
      The choice belongs to this phone and browser, so it is kept apart from your business data and backups. */
-  var APP_VERSION = "3.58", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
+  var APP_VERSION = "3.59", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
 
   var LOGDEF = {
     smv: {max: 500, f: [["date", "d", 0, 1], ["item", "t", 40, 1], ["from", "t", 20, 1], ["to", "t", 20, 1]], l: {date: "Date moved", item: "Item", from: "From shelf or position", to: "To shelf or position"}},
@@ -1009,6 +1009,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
   Object.assign(FR, {"Company (optional)": "Entreprise (facultatif)", "Address (optional)": "Adresse (facultatif)", "Extra Bill to details (company, address, anything to print under the name)": "Détails supplémentaires de facturation (entreprise, adresse, tout ce qui s'imprime sous le nom)"});
   Object.assign(FR, {"Travel pack": "Dossier de voyage", "New invoice": "Nouvelle facture", "Months with records, last 12": "Mois avec des écritures, 12 derniers", "Aim for at least 6, ideally all 12. Record every sale and cost as it happens.": "Visez au moins 6, idéalement 12. Enregistrez chaque vente et chaque dépense au fur et à mesure.", "Invoices issued": "Factures émises", "Issue an invoice for each job, even small ones.": "Émettez une facture pour chaque travail, même petit.", "Costs recorded": "Dépenses enregistrées", "Record your costs too; a business with no costs looks incomplete.": "Enregistrez aussi vos dépenses ; une activité sans dépenses paraît incomplète.", "Business details filled in": "Informations de l'entreprise remplies", "Add your business name, address, phone and tax number in Settings.": "Ajoutez le nom, l'adresse, le téléphone et le numéro fiscal de l'entreprise dans les Réglages.", "Records in the last 30 days": "Écritures des 30 derniers jours", "Recent activity shows the business is still running.": "Une activité récente montre que l'entreprise fonctionne toujours.", "Everything for a travel application, in one place. These documents use the period chosen in Reports.": "Tout pour une demande de voyage, au même endroit. Ces documents utilisent la période choisie dans Rapports.", "Records strength": "Solidité des écritures", "The app produces records, not proof. Embassies also ask for bank statements and tax papers. Keep every record honest.": "L'application produit des écritures, pas des preuves. Les ambassades demandent aussi des relevés bancaires et des documents fiscaux. Gardez chaque écriture honnête.", "PDF export is not available right now.": "L'export PDF n'est pas disponible pour le moment.", "Service business mode: hide stock screens on Home, show Jobs and Invoices first": "Mode entreprise de services : masquer le stock sur l'accueil, afficher d'abord Travaux et Factures", "Travel pack and service mode": "Dossier de voyage et mode services"});
   Object.assign(FR, {"Prepare my pack (one PDF)": "Préparer mon dossier (un seul PDF)", "Remind me when a month has no records": "Me prévenir quand un mois n'a aucune écriture", "No records for": "Aucune écriture pour", "Dismiss": "Ignorer", "Income": "Revenus"});
+  Object.assign(FR, {"Service mode (invoices and jobs)": "Mode services (factures et travaux)", "Service desk (invoices and jobs)": "Bureau des services (factures et travaux)", "Service desk": "Bureau des services", "Service mode": "Mode services", "Jobs in progress": "Travaux en cours", "Income this month": "Revenus ce mois-ci", "New job and invoice": "Nouveau travail et facture", "All invoices": "Toutes les factures", "Latest invoices": "Dernières factures", "Turn Service mode off": "Désactiver le mode services", "Service mode is off": "Mode services désactivé"});
   Object.assign(FR, {"Select the code above and copy it": "Sélectionnez le code ci-dessus et copiez-le"});
   Object.assign(FR, {"QR code on invoices": "Code QR sur les factures", "Total in words on invoices": "Total en lettres sur les factures", "Show": "Afficher", "Scan to read the invoice summary": "Scannez pour lire le résumé de la facture"});
   function trPart(c) { var r = FR[c]; return r !== undefined ? r : trRule(c); }
@@ -1530,11 +1531,11 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
       if (o.status === "draft") drafts++;
       if (o.status === "completed") { if (o.kind === "sale") sales += orderTotal(o); else buys += orderTotal(o); }
     });
-    var h = '<div class="two" style="margin:0 0 14px"><button type="button" class="btn ghost block" data-act="gsearch">Search everything</button><button type="button" class="btn ghost block" data-act="ffs">Find a feature</button></div>';
+    var h = '<div class="two" style="margin:0 0 14px"><button type="button" class="btn ghost block" data-act="gsearch">Search everything</button><button type="button" class="btn ghost block" data-act="ffs">Find a feature</button></div>' + (OWN() && !S.sbm ? '<button type="button" class="btn ghost block" data-act="svm" style="margin:-6px 0 14px">Service mode (invoices and jobs)</button>' : '');
     if (!S.sbm) h += OWN() ? '<div class="hero"><div class="label">Stock value at cost</div><div class="num">' + esc(money(cost)) + '</div></div>' : '';
     if (!S.sbm) h += '<div class="stats"><div><span class="label">Items</span><b>' + S.products.length + '</b></div><div><span class="label">Units</span><b>' + units + '</b></div>' + (OWN() ? '<div><span class="label">At retail</span><b>' + esc(money(retail)) + '</b></div>' : '') + '</div>';
     var B = {}; if (OWN()) { B.rev = revCard(); B.be = beCard(); B.te = teCard(); }
-    B.row = (S.sbm ? sbmCard() + '<button type="button" class="btn block" data-act="jobs" style="margin-bottom:12px">Jobs</button><div class="two" style="margin:-4px 0 12px"><button type="button" class="btn ghost block" data-act="new-order" data-kind="sale">New invoice</button><button type="button" class="btn ghost block" data-act="tpk">Travel pack</button></div>' : '<button type="button" class="btn block" data-act="pos" style="margin-bottom:12px">POS</button>') + (S.sbm ? '' : ((S.fm || (S.jobs && S.jobs.length)) ? '<button type="button" class="btn ghost block" data-act="jobs" style="margin:-4px 0 12px">Jobs</button>' : '')) + '<button type="button" class="btn ghost block" data-act="prq" style="margin:-4px 0 12px">Payment requests (MTN, Orange, PayPal)</button><div class="row" style="margin-bottom:26px"><button class="btn" data-act="new-order" data-kind="sale">Record a sale</button><button class="btn ghost" data-act="new-order" data-kind="purchase">Record a purchase</button></div>';
+    B.row = (S.sbm ? sbmCard() + '<button type="button" class="btn block" data-act="svd" style="margin-bottom:12px">Service desk (invoices and jobs)</button><button type="button" class="btn block" data-act="jobs" style="margin-bottom:12px">Jobs</button><div class="two" style="margin:-4px 0 12px"><button type="button" class="btn ghost block" data-act="new-order" data-kind="sale">New invoice</button><button type="button" class="btn ghost block" data-act="tpk">Travel pack</button></div>' : '<button type="button" class="btn block" data-act="pos" style="margin-bottom:12px">POS</button>') + (S.sbm ? '' : ((S.fm || (S.jobs && S.jobs.length)) ? '<button type="button" class="btn ghost block" data-act="jobs" style="margin:-4px 0 12px">Jobs</button>' : '')) + '<button type="button" class="btn ghost block" data-act="prq" style="margin:-4px 0 12px">Payment requests (MTN, Orange, PayPal)</button><div class="row" style="margin-bottom:26px"><button class="btn" data-act="new-order" data-kind="sale">Record a sale</button><button class="btn ghost" data-act="new-order" data-kind="purchase">Record a purchase</button></div>';
     B.qx = qxBlock();
     var ex = expiring();
     if (ex.length) {
@@ -6489,6 +6490,30 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
   }
 
   /* ---------- v3.57: Service business mode and Travel pack ---------- */
+  function svdSheet() {
+    var L = invList(), out = 0, over = 0, act = 0, D = revData("month");
+    L.forEach(function (o) { var b = balOf(o); out += b; if (invStatus(o) === "Overdue") over += b; });
+    (S.jobs || []).forEach(function (j) { if (j.st === "active") act++; });
+    function bt(id, l, cls) { return '<button type="button" class="btn ' + (cls || "ghost") + ' block" id="' + id + '" style="margin-top:8px">' + esc(T(l)) + '</button>'; }
+    var h = '<div class="stats"><div><span class="label">' + esc(T("Still to collect")) + '</span><b>' + esc(money(out)) + '</b></div><div><span class="label">' + esc(T("Overdue")) + '</span><b>' + esc(money(over)) + '</b></div><div><span class="label">' + esc(T("Jobs in progress")) + '</span><b>' + act + '</b></div></div>' +
+      '<div class="rrow" style="margin-top:8px"><span>' + esc(T("Income this month")) + '</span><b class="mono">' + esc(money(D.total)) + '</b></div>' +
+      bt("sv-job", "New job and invoice", "") + bt("sv-inv", "All invoices", "ghost") + '<div class="two">' + '<button type="button" class="btn ghost block" id="sv-jobs" style="margin-top:8px">' + esc(T("Jobs")) + '</button><button type="button" class="btn ghost block" id="sv-owe" style="margin-top:8px">' + esc(T("Customers owe you")) + '</button></div>' +
+      '<div class="two"><button type="button" class="btn ghost block" id="sv-rem" style="margin-top:8px">' + esc(T("Payment reminders")) + '</button><button type="button" class="btn ghost block" id="sv-tp" style="margin-top:8px">' + esc(T("Travel pack")) + '</button></div>';
+    if (L.length) h += '<div class="label" style="margin:14px 0 6px">' + esc(T("Latest invoices")) + '</div><div class="list">' + L.slice(0, 5).map(function (o) {
+      return '<button class="item" data-id="' + o.id + '"><div class="main"><div class="name">' + esc(invNo(o) + " · " + (o.party || "")) + '</div><div class="sub">' + esc(T(invStatus(o))) + '</div></div><b class="mono">' + esc(money(orderTotal(o))) + '</b></button>';
+    }).join("") + '</div>';
+    h += '<button type="button" class="btn ghost sm" id="sv-off" style="margin-top:14px">' + esc(T("Turn Service mode off")) + '</button>';
+    openSheet("Service desk", h, function (root) {
+      $("#sv-job", root).onclick = function () { jobForm(null); };
+      $("#sv-inv", root).onclick = invoicesSheet;
+      $("#sv-jobs", root).onclick = jobsSheet;
+      $("#sv-owe", root).onclick = function () { var b = document.createElement("button"); b.dataset.act = "owing"; document.body.appendChild(b); b.click(); b.remove(); };
+      $("#sv-rem", root).onclick = remindersSheet;
+      $("#sv-tp", root).onclick = tpkSheet;
+      $("#sv-off", root).onclick = function () { S.sbm = false; save(); closeSheet(); render(); toast(T("Service mode is off")); };
+      [].forEach.call(root.querySelectorAll(".list .item[data-id]"), function (b) { b.onclick = function () { var o = S.orders.filter(function (x) { return x.id === +b.dataset.id; })[0]; if (o) invoiceView(o); }; });
+    });
+  }
   function sbmCard() {
     var D = revData("month"), C = tpkCalc();
     return '<section class="block"><div class="head"><h2>' + esc(T("This month")) + '</h2><button class="btn ghost sm" data-act="tpk">' + esc(T("Records strength") + " " + C.score + "/5") + '</button></div><div class="stats"><div><span class="label">' + esc(T("Income")) + '</span><b>' + esc(money(D.total)) + '</b></div><div><span class="label">' + esc(T("Costs")) + '</span><b>' + esc(money(D.exp)) + '</b></div><div><span class="label">' + esc(T("Net")) + '</span><b>' + esc(money(D.total - D.exp)) + '</b></div></div></section>';
@@ -6518,7 +6543,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
       chk.map(function (c) { return '<div class="item"><div class="main"><div class="name">' + (c[0] ? "✓ " : "○ ") + esc(c[1]) + '</div>' + (c[0] ? '' : '<div class="sub">' + esc(c[2]) + '</div>') + '</div></div>'; }).join("") + '</div>' +
       '<p class="hint" style="margin:10px 0">' + esc(T("The app produces records, not proof. Embassies also ask for bank statements and tax papers. Keep every record honest.")) + '</p>' +
       (hasPDF() ? '<button type="button" class="btn block" data-act="export-pdf" data-x="pack" style="margin-bottom:10px">' + esc(T("Prepare my pack (one PDF)")) + '</button><div class="xgrid">' + b("pack", "Visa evidence pack") + a("proof", "Monthly sales proof") + b("bizhist", "Business history") + b("incstmt", "Income statement") + b("funds", "Funds summary") + b("profile", "Business profile") + b("invoices", "Invoices") + b("expenses", "Expenses") + b("income", "Other income") + a("letter", "Summary letter") + '</div>' : '<p class="hint">' + esc(T("PDF export is not available right now.")) + '</p>') +
-      '<div class="xgrid" style="margin-top:8px">' + a("dab", "Days abroad") + a("interview", "Know your numbers") + a("travel", "My application") + '</div>' +
+      '<div class="xgrid" style="margin-top:8px">' + (S.sbm ? a("svd", "Service desk") : a("svm", "Service mode")) + a("dab", "Days abroad") + a("interview", "Know your numbers") + a("travel", "My application") + '</div>' +
       '<label style="display:flex;gap:8px;align-items:center;margin-top:14px"><input type="checkbox" id="tpk-sbm"' + (S.sbm ? ' checked' : '') + '> <span>' + esc(T("Service business mode: hide stock screens on Home, show Jobs and Invoices first")) + '</span></label>' +
       '<label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="tpk-mrm"' + (S.mrm ? ' checked' : '') + '> <span>' + esc(T("Remind me when a month has no records")) + '</span></label>';
     openSheet("Travel pack", h, function (root) {
@@ -14458,6 +14483,8 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
     else if (a === "kud") { kudSheet(); }
     else if (a === "api") { apiSheet(); }
     else if (a === "tpk") { if (OWN()) tpkSheet(); }
+    else if (a === "svd") { if (OWN()) svdSheet(); }
+    else if (a === "svm") { if (OWN()) { S.sbm = true; save(); render(); svdSheet(); } }
     else if (a === "mrx") { try { localStorage.setItem("stockroom.mrd", String(t.dataset.k || "")); } catch (e) {} render(); }
     else if (a === "dvr") { dvrSheet(); }
     else if (a === "sta") { staSheet(); }
