@@ -417,7 +417,7 @@ header.top h1{font-size:21px}
      The screens are written in English in the code. With French on, a translator rewrites every piece of text the page shows,
      and the text that goes into receipts, PDFs and CSV files, using the word list and patterns below.
      The choice belongs to this phone and browser, so it is kept apart from your business data and backups. */
-  var APP_VERSION = "3.59", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
+  var APP_VERSION = "3.60", LANG_KEY = "stockroom.lang", LOCALE_KEY = "stockroom.locale", LANG = "en", LOCALE = "";
 
   var LOGDEF = {
     smv: {max: 500, f: [["date", "d", 0, 1], ["item", "t", 40, 1], ["from", "t", 20, 1], ["to", "t", 20, 1]], l: {date: "Date moved", item: "Item", from: "From shelf or position", to: "To shelf or position"}},
@@ -1010,6 +1010,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
   Object.assign(FR, {"Travel pack": "Dossier de voyage", "New invoice": "Nouvelle facture", "Months with records, last 12": "Mois avec des écritures, 12 derniers", "Aim for at least 6, ideally all 12. Record every sale and cost as it happens.": "Visez au moins 6, idéalement 12. Enregistrez chaque vente et chaque dépense au fur et à mesure.", "Invoices issued": "Factures émises", "Issue an invoice for each job, even small ones.": "Émettez une facture pour chaque travail, même petit.", "Costs recorded": "Dépenses enregistrées", "Record your costs too; a business with no costs looks incomplete.": "Enregistrez aussi vos dépenses ; une activité sans dépenses paraît incomplète.", "Business details filled in": "Informations de l'entreprise remplies", "Add your business name, address, phone and tax number in Settings.": "Ajoutez le nom, l'adresse, le téléphone et le numéro fiscal de l'entreprise dans les Réglages.", "Records in the last 30 days": "Écritures des 30 derniers jours", "Recent activity shows the business is still running.": "Une activité récente montre que l'entreprise fonctionne toujours.", "Everything for a travel application, in one place. These documents use the period chosen in Reports.": "Tout pour une demande de voyage, au même endroit. Ces documents utilisent la période choisie dans Rapports.", "Records strength": "Solidité des écritures", "The app produces records, not proof. Embassies also ask for bank statements and tax papers. Keep every record honest.": "L'application produit des écritures, pas des preuves. Les ambassades demandent aussi des relevés bancaires et des documents fiscaux. Gardez chaque écriture honnête.", "PDF export is not available right now.": "L'export PDF n'est pas disponible pour le moment.", "Service business mode: hide stock screens on Home, show Jobs and Invoices first": "Mode entreprise de services : masquer le stock sur l'accueil, afficher d'abord Travaux et Factures", "Travel pack and service mode": "Dossier de voyage et mode services"});
   Object.assign(FR, {"Prepare my pack (one PDF)": "Préparer mon dossier (un seul PDF)", "Remind me when a month has no records": "Me prévenir quand un mois n'a aucune écriture", "No records for": "Aucune écriture pour", "Dismiss": "Ignorer", "Income": "Revenus"});
   Object.assign(FR, {"Service mode (invoices and jobs)": "Mode services (factures et travaux)", "Service desk (invoices and jobs)": "Bureau des services (factures et travaux)", "Service desk": "Bureau des services", "Service mode": "Mode services", "Jobs in progress": "Travaux en cours", "Income this month": "Revenus ce mois-ci", "New job and invoice": "Nouveau travail et facture", "All invoices": "Toutes les factures", "Latest invoices": "Dernières factures", "Turn Service mode off": "Désactiver le mode services", "Service mode is off": "Mode services désactivé"});
+  Object.assign(FR, {"Sell a product": "Vendre un produit", "Add a product": "Ajouter un produit", "Also selling products?": "Vous vendez aussi des produits ?", "Show my stock and POS on Home too": "Afficher aussi mon stock et la caisse sur l'accueil", "Add your first product, then you can sell it.": "Ajoutez d'abord votre premier produit, puis vous pourrez le vendre."});
   Object.assign(FR, {"Select the code above and copy it": "Sélectionnez le code ci-dessus et copiez-le"});
   Object.assign(FR, {"QR code on invoices": "Code QR sur les factures", "Total in words on invoices": "Total en lettres sur les factures", "Show": "Afficher", "Scan to read the invoice summary": "Scannez pour lire le résumé de la facture"});
   function trPart(c) { var r = FR[c]; return r !== undefined ? r : trRule(c); }
@@ -1167,7 +1168,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
     s.ordN = s.ordN || 0; s.orders.forEach(function (o) { if (o && o.sig && !okSig(o.sig)) delete o.sig; if (o && o.fb && !(+o.fb > 0)) delete o.fb; if (o && o.sdue && !(+o.sdue > 0)) delete o.sdue; if (o && o.dl) { var q = dlClean(o.dl); if (q) o.dl = q; else delete o.dl; } if (o && o.fu && !(+o.fu > 0)) delete o.fu; });
     (function () { var m = {}, k, o = s.pmn && typeof s.pmn === "object" ? s.pmn : {}; ["cash", "momo", "mtn", "om", "bank", "gw"].forEach(function (k) { if (typeof o[k] === "string" && o[k].trim()) m[k] = o[k].trim().slice(0, 20); }); s.pmn = m; })();
     s.cc = /^[A-Za-z]{2}$/.test(s.cc || "") ? String(s.cc).toUpperCase() : "";
-    s.itl = typeof s.itl === "string" ? s.itl.slice(0, 16) : ""; s.isup = s.isup === true; s.sbm = s.sbm === true; s.mrm = s.mrm === true;
+    s.itl = typeof s.itl === "string" ? s.itl.slice(0, 16) : ""; s.isup = s.isup === true; s.sbm = s.sbm === true; s.mrm = s.mrm === true; s.sbs = s.sbs === true;
     s.fym = +s.fym >= 1 && +s.fym <= 12 ? Math.round(+s.fym) : 1;
     s.csl = (Array.isArray(s.csl) ? s.csl : []).slice(-200).map(function (r) { return r && typeof r === "object" && String(r.sup || "").trim() && isFinite(+r.amt) && +r.date > 0 ? {id: Math.round(+r.id) || 0, sup: String(r.sup).trim().slice(0, 60), amt: +r.amt, date: +r.date} : null; }).filter(Boolean);
     s.hct = (Array.isArray(s.hct) ? s.hct : []).map(function (x) { return String(x || "").trim().slice(0, 40); }).filter(Boolean).slice(0, 12); if (!s.hct.length) delete s.hct;
@@ -1532,10 +1533,10 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
       if (o.status === "completed") { if (o.kind === "sale") sales += orderTotal(o); else buys += orderTotal(o); }
     });
     var h = '<div class="two" style="margin:0 0 14px"><button type="button" class="btn ghost block" data-act="gsearch">Search everything</button><button type="button" class="btn ghost block" data-act="ffs">Find a feature</button></div>' + (OWN() && !S.sbm ? '<button type="button" class="btn ghost block" data-act="svm" style="margin:-6px 0 14px">Service mode (invoices and jobs)</button>' : '');
-    if (!S.sbm) h += OWN() ? '<div class="hero"><div class="label">Stock value at cost</div><div class="num">' + esc(money(cost)) + '</div></div>' : '';
-    if (!S.sbm) h += '<div class="stats"><div><span class="label">Items</span><b>' + S.products.length + '</b></div><div><span class="label">Units</span><b>' + units + '</b></div>' + (OWN() ? '<div><span class="label">At retail</span><b>' + esc(money(retail)) + '</b></div>' : '') + '</div>';
+    if (!(S.sbm && !S.sbs)) h += OWN() ? '<div class="hero"><div class="label">Stock value at cost</div><div class="num">' + esc(money(cost)) + '</div></div>' : '';
+    if (!(S.sbm && !S.sbs)) h += '<div class="stats"><div><span class="label">Items</span><b>' + S.products.length + '</b></div><div><span class="label">Units</span><b>' + units + '</b></div>' + (OWN() ? '<div><span class="label">At retail</span><b>' + esc(money(retail)) + '</b></div>' : '') + '</div>';
     var B = {}; if (OWN()) { B.rev = revCard(); B.be = beCard(); B.te = teCard(); }
-    B.row = (S.sbm ? sbmCard() + '<button type="button" class="btn block" data-act="svd" style="margin-bottom:12px">Service desk (invoices and jobs)</button><button type="button" class="btn block" data-act="jobs" style="margin-bottom:12px">Jobs</button><div class="two" style="margin:-4px 0 12px"><button type="button" class="btn ghost block" data-act="new-order" data-kind="sale">New invoice</button><button type="button" class="btn ghost block" data-act="tpk">Travel pack</button></div>' : '<button type="button" class="btn block" data-act="pos" style="margin-bottom:12px">POS</button>') + (S.sbm ? '' : ((S.fm || (S.jobs && S.jobs.length)) ? '<button type="button" class="btn ghost block" data-act="jobs" style="margin:-4px 0 12px">Jobs</button>' : '')) + '<button type="button" class="btn ghost block" data-act="prq" style="margin:-4px 0 12px">Payment requests (MTN, Orange, PayPal)</button><div class="row" style="margin-bottom:26px"><button class="btn" data-act="new-order" data-kind="sale">Record a sale</button><button class="btn ghost" data-act="new-order" data-kind="purchase">Record a purchase</button></div>';
+    B.row = (S.sbm ? sbmCard() + '<button type="button" class="btn block" data-act="svd" style="margin-bottom:12px">Service desk (invoices and jobs)</button><button type="button" class="btn block" data-act="jobs" style="margin-bottom:12px">Jobs</button><div class="two" style="margin:-4px 0 12px"><button type="button" class="btn ghost block" data-act="new-order" data-kind="sale">New invoice</button><button type="button" class="btn ghost block" data-act="tpk">Travel pack</button></div><div class="two" style="margin:-4px 0 12px"><button type="button" class="btn ghost block" data-act="svs">Sell a product</button><button type="button" class="btn ghost block" data-act="new-product">Add a product</button></div>' : '') + (!S.sbm || S.sbs ? '<button type="button" class="btn block" data-act="pos" style="margin-bottom:12px">POS</button>' : '') + (S.sbm ? '' : ((S.fm || (S.jobs && S.jobs.length)) ? '<button type="button" class="btn ghost block" data-act="jobs" style="margin:-4px 0 12px">Jobs</button>' : '')) + '<button type="button" class="btn ghost block" data-act="prq" style="margin:-4px 0 12px">Payment requests (MTN, Orange, PayPal)</button><div class="row" style="margin-bottom:26px"><button class="btn" data-act="new-order" data-kind="sale">Record a sale</button><button class="btn ghost" data-act="new-order" data-kind="purchase">Record a purchase</button></div>';
     B.qx = qxBlock();
     var ex = expiring();
     if (ex.length) {
@@ -1557,7 +1558,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
     h += (function () { var k = cashDay(ymd(Date.now())); return '<section class="block"><button class="item tapcard" data-act="cash"><div class="main"><div class="name">Cash drawer</div><div class="sub">' + esc(T(k.close != null ? "Counted today" : k.open != null || k.rec ? "Open today" : "Not opened today") + " · " + T("Expected") + " " + money(k.expected)) + '</div></div><b class="mono">' + esc(T(diffText(k.diff))) + '</b></button></section>'; })() + (!OWN() ? '' : (function () { var g = sskGet(); return '<section class="block"><button class="item tapcard" data-act="gwy"><div class="main"><div class="name">' + esc(T("Payment gateway")) + '</div><div class="sub">' + esc(gwyOn() ? T("Connected") + " · " + (g.gp === "campay" ? "Campay" : "Fapshi") + (g.gm === "live" ? "" : " · " + T("Test mode")) : T("Not connected. Tap to set up")) + '</div></div><b class="mono">' + esc(gwyOn() ? "ON" : "OFF") + '</b></button></section>'; })()) + (!OWN() ? '' : '<section class="block"><div class="head"><h2>Totals</h2></div><div class="list"><div class="item"><div class="main">Completed sales</div><b class="mono">' + esc(money(sales)) + '</b></div><div class="item"><div class="main">Completed purchases</div><b class="mono">' + esc(money(buys)) + '</b></div><div class="item"><div class="main">Draft orders waiting</div><b class="mono">' + drafts + '</b></div>' +
       '<button class="item" data-act="owing"><div class="main">Customers owe you</div><b class="mono' + (owingTotal("sale") > 0 ? ' neg' : '') + '">' + esc(money(owingTotal("sale"))) + '</b></button>' +
       '<button class="item" data-act="owing"><div class="main">You owe suppliers</div><b class="mono' + (owingTotal("purchase") > 0 ? ' neg' : '') + '">' + esc(money(owingTotal("purchase"))) + '</b></button></div></section>');
-    if (S.sbm) { delete B.lo; delete B.ex; }
+    if (S.sbm && !S.sbs) { delete B.lo; delete B.ex; }
     B.cs = h; h = hhead + homeBlocks(B);
     h += '<button type="button" class="btn ghost sm" data-act="hcust" style="margin:4px 0 14px">Customise Home</button>';
     h += savedLine();
@@ -6490,6 +6491,10 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
   }
 
   /* ---------- v3.57: Service business mode and Travel pack ---------- */
+  function sellProduct() {
+    if (!S.products.length) { toast(T("Add your first product, then you can sell it.")); newProduct(); return; }
+    posSheet();
+  }
   function svdSheet() {
     var L = invList(), out = 0, over = 0, act = 0, D = revData("month");
     L.forEach(function (o) { var b = balOf(o); out += b; if (invStatus(o) === "Overdue") over += b; });
@@ -6498,7 +6503,9 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
     var h = '<div class="stats"><div><span class="label">' + esc(T("Still to collect")) + '</span><b>' + esc(money(out)) + '</b></div><div><span class="label">' + esc(T("Overdue")) + '</span><b>' + esc(money(over)) + '</b></div><div><span class="label">' + esc(T("Jobs in progress")) + '</span><b>' + act + '</b></div></div>' +
       '<div class="rrow" style="margin-top:8px"><span>' + esc(T("Income this month")) + '</span><b class="mono">' + esc(money(D.total)) + '</b></div>' +
       bt("sv-job", "New job and invoice", "") + bt("sv-inv", "All invoices", "ghost") + '<div class="two">' + '<button type="button" class="btn ghost block" id="sv-jobs" style="margin-top:8px">' + esc(T("Jobs")) + '</button><button type="button" class="btn ghost block" id="sv-owe" style="margin-top:8px">' + esc(T("Customers owe you")) + '</button></div>' +
-      '<div class="two"><button type="button" class="btn ghost block" id="sv-rem" style="margin-top:8px">' + esc(T("Payment reminders")) + '</button><button type="button" class="btn ghost block" id="sv-tp" style="margin-top:8px">' + esc(T("Travel pack")) + '</button></div>';
+      '<div class="two"><button type="button" class="btn ghost block" id="sv-rem" style="margin-top:8px">' + esc(T("Payment reminders")) + '</button><button type="button" class="btn ghost block" id="sv-tp" style="margin-top:8px">' + esc(T("Travel pack")) + '</button></div>' +
+      '<div class="label" style="margin:14px 0 6px">' + esc(T("Also selling products?")) + '</div><div class="two"><button type="button" class="btn ghost block" id="sv-sell">' + esc(T("Sell a product")) + '</button><button type="button" class="btn ghost block" id="sv-add">' + esc(T("Add a product")) + '</button></div>' +
+      '<label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="sv-sbs"' + (S.sbs ? ' checked' : '') + '> <span>' + esc(T("Show my stock and POS on Home too")) + '</span></label>';
     if (L.length) h += '<div class="label" style="margin:14px 0 6px">' + esc(T("Latest invoices")) + '</div><div class="list">' + L.slice(0, 5).map(function (o) {
       return '<button class="item" data-id="' + o.id + '"><div class="main"><div class="name">' + esc(invNo(o) + " · " + (o.party || "")) + '</div><div class="sub">' + esc(T(invStatus(o))) + '</div></div><b class="mono">' + esc(money(orderTotal(o))) + '</b></button>';
     }).join("") + '</div>';
@@ -6510,6 +6517,9 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
       $("#sv-owe", root).onclick = function () { var b = document.createElement("button"); b.dataset.act = "owing"; document.body.appendChild(b); b.click(); b.remove(); };
       $("#sv-rem", root).onclick = remindersSheet;
       $("#sv-tp", root).onclick = tpkSheet;
+      $("#sv-sell", root).onclick = sellProduct;
+      $("#sv-add", root).onclick = function () { newProduct(); };
+      $("#sv-sbs", root).onchange = function () { S.sbs = this.checked; save(); render(); };
       $("#sv-off", root).onclick = function () { S.sbm = false; save(); closeSheet(); render(); toast(T("Service mode is off")); };
       [].forEach.call(root.querySelectorAll(".list .item[data-id]"), function (b) { b.onclick = function () { var o = S.orders.filter(function (x) { return x.id === +b.dataset.id; })[0]; if (o) invoiceView(o); }; });
     });
@@ -14483,6 +14493,7 @@ Object.assign(FR, {"Margin waterfall": "Cascade de marge", "Profit per shelf cm"
     else if (a === "kud") { kudSheet(); }
     else if (a === "api") { apiSheet(); }
     else if (a === "tpk") { if (OWN()) tpkSheet(); }
+    else if (a === "svs") { sellProduct(); }
     else if (a === "svd") { if (OWN()) svdSheet(); }
     else if (a === "svm") { if (OWN()) { S.sbm = true; save(); render(); svdSheet(); } }
     else if (a === "mrx") { try { localStorage.setItem("stockroom.mrd", String(t.dataset.k || "")); } catch (e) {} render(); }
